@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모둠 수학 복습 게임판 — 교사용 안내서</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+@page{size:A4; margin:14mm 15mm 16mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+body{margin:0; font-synthesis-weight:none; font-family:'Pretendard Variable','Pretendard','Malgun Gothic',sans-serif; font-size:10.5pt; line-height:1.65; color:#1B1B2F; word-break:keep-all}
+h1,h2,h3,.px{font-family:'Jua','Pretendard Variable','Malgun Gothic',sans-serif; font-weight:700; letter-spacing:.01em}
+h2{font-size:17pt; margin:0 0 4mm; padding:2mm 4mm; background:#1B1B2F; color:#FFFFFF; box-shadow:0 0 0 0 #000, 3px 3px 0 #FFD23C; display:flex; align-items:center; gap:3mm}
+h2 .no{background:#FFD23C; color:#1B1B2F; padding:0 2.4mm}
+h3{font-size:12.5pt; margin:5mm 0 2mm; padding-left:3mm; border-left:5px solid var(--c,#1B1B2F)}
+p{margin:0 0 2.4mm}
+ul,ol{margin:0 0 2.4mm; padding-left:5.5mm}
+li{margin:.6mm 0}
+b{font-weight:700}
+.page{break-after:page}
+.page:last-child{break-after:auto}
+img{display:block; max-width:100%; border:2px solid #1B1B2F; box-shadow:3px 3px 0 #C9C0A0}
+figure{margin:0 0 3mm}
+figcaption{font-size:9pt; color:#5E5C76; margin-top:1.4mm}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:4mm}
+.three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm}
+.box{border:2px solid #1B1B2F; padding:3mm 4mm; margin:0 0 3mm; background:#FFFFFF}
+.box.tip{background:#FFF8DA; border-color:#9A6A00}
+.box.warn{background:#FDECEE; border-color:#C8283A}
+.box h4{margin:0 0 1.4mm; font-family:'Jua','Pretendard Variable','Malgun Gothic',sans-serif; font-size:10.5pt}
+table{border-collapse:collapse; width:100%; margin:0 0 3mm; font-size:9.6pt}
+th,td{border:1.5px solid #8C87A8; padding:1.6mm 2.4mm; text-align:left; vertical-align:top}
+thead th{background:#1B1B2F; color:#FFFFFF; font-family:'Jua','Pretendard Variable','Malgun Gothic',sans-serif}
+tbody th{background:#F3EFE1; white-space:nowrap}
+.dot{display:inline-block; width:3mm; height:3mm; margin-right:1.4mm; vertical-align:-.3mm; background:var(--c)}
+.tag{display:inline-block; font-size:8.6pt; padding:0 2mm; margin:0 1mm 1mm 0; background:#F3EFE1; border:1px solid #8C87A8; font-weight:600}
+.meta{display:flex; flex-wrap:wrap; gap:1mm 4mm; font-size:9.4pt; color:#38374F; margin-bottom:2mm}
+.meta b{color:#1B1B2F}
+.game{break-inside:avoid; margin-bottom:6mm}
+.game .head{display:flex; align-items:baseline; gap:3mm; margin:0 0 2mm}
+.game .head .n{font-family:'Jua','Pretendard Variable','Malgun Gothic',sans-serif; font-weight:700; background:var(--c); color:#FFFFFF; padding:0 2mm}
+.game .head h3{border:0; padding:0; margin:0; font-size:14pt}
+.game .cols{display:grid; grid-template-columns:86mm 1fr; gap:4.5mm; align-items:start}
+.small{font-size:9pt; color:#38374F}
+/* 표지 */
+.cover{height:262mm; display:flex; flex-direction:column; justify-content:center; gap:7mm; background-image:radial-gradient(rgba(27,27,47,.13) 1.2px, transparent 1.3px); background-size:5mm 5mm; padding:0 10mm}
+.cover .rail{display:flex; height:4mm}
+.cover .rail span{flex:1}
+.cover h1{font-size:34pt; line-height:1.25; margin:0; text-shadow:3px 3px 0 #FFD23C}
+.cover .sub{font-family:'Jua','Pretendard Variable','Malgun Gothic',sans-serif; font-size:15pt; font-weight:700}
+.cover .desc{font-size:12pt; max-width:150mm}
+.cover img{width:150mm}
+.cover .foot{font-size:10pt; color:#5E5C76}
+.toc{font-size:11pt}
+.toc li{margin:1.2mm 0}
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<section class="page cover">
+  <div class="rail"><span style="background:#D2561A"></span><span style="background:#C8336A"></span><span style="background:#1F8A3E"></span><span style="background:#7B4FD0"></span><span style="background:#2369C2"></span><span style="background:#9A6A00"></span><span style="background:#0B8378"></span></div>
+  <div class="sub">2학년 수학 · 교사용 안내서</div>
+  <h1>모둠 수학 복습 게임판</h1>
+  <p class="desc">덧셈과 뺄셈(1학기)과 2학기 여섯 단원을 모둠 게임 8가지로 복습하는 한 장짜리 웹 게임판입니다. 문제는 할 때마다 새로 만들어집니다.</p>
+  <img src="img/01_home.png" alt="처음 화면">
+  <ol class="toc">
+    <li>한눈에 보기와 준비</li>
+    <li>처음 화면 설정: 난이도와 문제 형태</li>
+    <li>문제 창 쓰는 법 (채점 · 가로채기)</li>
+    <li>재미 요소 5가지와 8차시 운영</li>
+    <li>게임 8가지 진행 방법</li>
+    <li>단원별 문제 예시와 새 그림 문제</li>
+    <li>수업 운영 팁과 자주 묻는 질문</li>
+  </ol>
+  <div class="foot">파일: 모둠_수학_복습_게임판.html · 2026년 12월</div>
+</section>
+
+<!-- 1. 한눈에 보기 -->
+<section class="page">
+  <h2><span class="no">1</span>한눈에 보기와 준비</h2>
+  <div class="two">
+    <div>
+      <h3>무엇을 할 수 있나요?</h3>
+      <ul>
+        <li>교실 TV나 전자칠판 <b>한 화면</b>을 반 전체가 함께 보며 모둠끼리 겨루거나 힘을 모으는 게임판입니다.</li>
+        <li>복습 단원 <b>7개</b>와 게임 <b>8가지</b>를 자유롭게 조합할 수 있습니다.</li>
+        <li>문제는 자동으로 만들어져 매번 달라집니다. 정답과 풀이가 함께 나옵니다.</li>
+        <li>교사가 학생 답을 듣고 <b>○ / ×</b> 단추로 채점하면 점수, 열쇠, 땅 등이 자동으로 정리됩니다.</li>
+      </ul>
+      <h3>복습 단원</h3>
+      <table>
+        <thead><tr><th>학기</th><th>단원</th></tr></thead>
+        <tbody>
+          <tr><th>1학기</th><td><span class="dot" style="--c:#D2561A"></span>덧셈과 뺄셈</td></tr>
+          <tr><th>2학기</th><td><span class="dot" style="--c:#C8336A"></span>1. 네 자리 수 · <span class="dot" style="--c:#1F8A3E"></span>2. 곱셈구구 · <span class="dot" style="--c:#7B4FD0"></span>3. 길이 재기<br><span class="dot" style="--c:#2369C2"></span>4. 시각과 시간 · <span class="dot" style="--c:#9A6A00"></span>5. 표와 그래프 · <span class="dot" style="--c:#0B8378"></span>6. 규칙 찾기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>준비물</h3>
+      <ul>
+        <li>컴퓨터와 큰 화면 (TV, 전자칠판, 프로젝터)</li>
+        <li>크롬 또는 엣지 브라우저 (최신 버전)</li>
+        <li><b>인터넷 연결</b>: 제목 글꼴과 읽기 글꼴을 인터넷에서 불러옵니다.</li>
+        <li>모둠별 미니 화이트보드와 보드마커 (탑 쌓기, 징검다리, 숫자 카드)</li>
+        <li>모형 시계 (몸으로 시계 만들기, 시각 문제)</li>
+        <li>작은 공이나 지우개 (폭탄 돌리기)</li>
+        <li>주사위는 필요 없습니다. 화면에서 굴립니다.</li>
+      </ul>
+      <h3>여는 방법</h3>
+      <ol>
+        <li><b>모둠_수학_복습_게임판.html</b> 파일을 두 번 눌러 엽니다. 다른 프로그램으로 열리면 마우스 오른쪽 단추 → 연결 프로그램 → Chrome 또는 Edge를 고릅니다.</li>
+        <li>오른쪽 위 <b>전체 화면</b>을 누릅니다. (Esc 키로 돌아옵니다.)</li>
+        <li>단원, 모둠 수, 기본 난이도, 문제 형태를 고르고 게임 카드를 누릅니다.</li>
+        <li>게임 설명 화면에서 규칙을 학생과 함께 읽고, 필요하면 <b>난이도</b>를 바꾼 뒤 <b>게임 시작 ▶</b>을 누릅니다.</li>
+      </ol>
+      <div class="box tip"><h4>설정은 저장돼요</h4>고른 단원, 모둠 수, 기본 난이도, 문제 형태, 화면 색, 문제 글자 크기는 그 컴퓨터의 브라우저에 저장되어 다음에 열어도 그대로입니다. 예전 판에서 고른 설정도 그대로 옮겨 옵니다.</div>
+    </div>
+  </div>
+  <h3>화면 위쪽 단추 (게임 중)</h3>
+  <table>
+    <tbody>
+      <tr><th>가− / 가+</th><td>문제 글자를 작게, 크게 합니다(5단계). 문제 창에도 같은 단추가 있습니다. 키보드의 − , + 키로도 됩니다.</td></tr>
+      <tr><th>규칙 보기</th><td>게임 규칙을 작은 창으로 다시 보여 줍니다. 게임은 그대로 이어집니다.</td></tr>
+      <tr><th>처음부터</th><td>게임 설명 화면으로 돌아갑니다. 게임 중이면 "그만할까요?"를 한 번 더 묻습니다.</td></tr>
+      <tr><th>소리 · 전체 화면</th><td>효과음을 켜고 끕니다. 전체 화면으로 바꾸거나 되돌립니다.</td></tr>
+      <tr><th>◀ 게임 고르기</th><td>처음 화면으로 갑니다. 게임 중이면 한 번 더 묻습니다. 게임 점수는 저장되지 않지만 <b>모험 지도의 별</b>은 저장됩니다.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 2. 처음 화면 설정 -->
+<section class="page">
+  <h2><span class="no">2</span>처음 화면 설정: 난이도와 문제 형태</h2>
+  <table style="font-size:9pt">
+    <thead><tr><th style="width:30mm">설정</th><th>설명</th></tr></thead>
+    <tbody>
+      <tr><th>복습할 단원</th><td>누를 때마다 켜고 끕니다. 한 개 이상 골라야 합니다. 고른 단원의 문제가 골고루 섞여 나옵니다. <span class="small">(열쇠 게임의 "단원별 열쇠"는 3개 이상 골라야 쓸 수 있습니다.)</span></td></tr>
+      <tr><th>모둠 수</th><td>2~6모둠. <b>모둠 꾸미기</b>에서 이름, 캐릭터, 인원을 정합니다(4장 참고).</td></tr>
+      <tr><th>기본 난이도</th><td><b>★ 쉬움</b>, <b>★★ 보통</b>, <b>★★★ 어려움</b> 중에서 고릅니다. 게임 설명 화면의 <b>난이도</b>는 처음에 이 값으로 정해지고, 게임마다 따로 바꿀 수 있습니다. 게임 중에는 화면 위쪽 게임 이름 옆에 지금 난이도가 작게 보입니다.</td></tr>
+      <tr><th>문제 형태</th><td>여러 개를 함께 고를 수 있습니다. <b>계산형</b>(식이나 짧은 물음), <b>빈칸형</b>(□ 넣기), <b>문장형</b>(짧은 이야기), <b>그림·표형</b>(그림, 시계, 표, 그래프를 보고 풀기), <b>고르기형</b>(보기 중 고르기). 고른 형태의 문제만 나옵니다.</td></tr>
+      <tr><th>생각 시간</th><td>문제 창에 시간 막대를 띄웁니다 (없음 · 20초 · 30초 · 1분). 시간이 끝나도 문제가 닫히지 않으니 진행 속도를 맞출 때 씁니다.</td></tr>
+      <tr><th>재미 요소</th><td>발표자 뽑기, 찬스 카드, 황금 문제를 하나씩 켜고 끕니다. 처음에는 모두 켜져 있습니다.</td></tr>
+      <tr><th>화면 색</th><td><b>밝은 화면</b>(기본)과 <b>어두운 화면</b> 중에서 고릅니다. 교실이 밝으면 밝은 화면, 프로젝터 화면이 흐리면 어두운 화면이 잘 보입니다.</td></tr>
+      <tr><th>문제 하나 뽑아 보기</th><td>게임 없이 문제 하나를 바로 띄웁니다. 수업 시작 전 몸풀기나 시범용으로 좋습니다.</td></tr>
+    </tbody>
+  </table>
+  <h3>단원별 난이도</h3>
+  <table style="font-size:8.6pt">
+    <thead><tr><th style="width:24mm">단원</th><th>★ 쉬움</th><th>★★ 보통</th><th>★★★ 어려움</th></tr></thead>
+    <tbody>
+      <tr><th><span class="dot" style="--c:#D2561A"></span>덧셈과 뺄셈</th><td>(두 자리 수) ± (한 자리 수), □ 구하기, 짧은 이야기</td><td>(두 자리 수) ± (두 자리 수), □ 구하기, 덧셈식으로 뺄셈식 만들기</td><td>받아올림이 두 번 있는 덧셈, 세 수의 계산, 이야기 문제</td></tr>
+      <tr><th><span class="dot" style="--c:#C8336A"></span>네 자리 수</th><td>천과 몇천, 자릿값, 수 읽고 쓰기, 수 모형</td><td>뛰어 세기, 크기 비교, 돈과 책 수 이야기</td><td>□ 안에 들어갈 수, 가장 큰 수 찾기, 돈 계산 이야기</td></tr>
+      <tr><th><span class="dot" style="--c:#1F8A3E"></span>곱셈구구</th><td>2·3·4·5단, 1과 0의 곱, 묶음 그림, □ 구하기</td><td>2단~9단, □ 구하기, 곱셈표, 이야기 문제</td><td>6·7·8·9단, 곱의 크기 비교, 곱이 같은 식, 두 번 계산하는 이야기</td></tr>
+      <tr><th><span class="dot" style="--c:#7B4FD0"></span>길이 재기</th><td>m와 cm 바꾸기, 줄자 눈금 읽기, 알맞은 단위 고르기</td><td>길이의 합과 차, 길이 비교, 키 비교 이야기</td><td>길이의 □ 구하기, 끈·책장 이야기, 걸음으로 어림하기</td></tr>
+      <tr><th><span class="dot" style="--c:#2369C2"></span>시각과 시간</th><td>5분 단위 시각 읽기, 1시간 = 60분, 오전과 오후</td><td>1분 단위 시각, 몇 시 몇 분 전, 몇 분 뒤의 시각</td><td>걸린 시간, 오전에서 오후까지, 영화·소풍 이야기</td></tr>
+      <tr><th><span class="dot" style="--c:#9A6A00"></span>표와 그래프</th><td>자료 세기, 표 읽기, 그래프에서 가장 많은 것</td><td>표의 빈칸, 표와 그래프 비교, 몇 명 차이</td><td>합계에서 빼기, 조건에 맞는 것 찾기, 이야기 문제</td></tr>
+      <tr><th><span class="dot" style="--c:#0B8378"></span>규칙 찾기</th><td>모양 배열, 덧셈표(→ ↓ ↘ ↙), 쌓기나무, 수 배열</td><td>곱셈표, 달력, 돌아가는 무늬, 버스 시각 이야기</td><td>곱셈표의 규칙(5단, 짝수, 접기), 달력, 늘어나는 쌓기나무</td></tr>
+    </tbody>
+  </table>
+  <h3 style="break-before:page">문제 형태가 없는 단원은?</h3>
+  <p>단원과 난이도에 따라 고른 형태의 문제가 없을 수 있습니다(예: 덧셈과 뺄셈의 그림·표형, 시각과 시간의 빈칸형). 이때는 <b>가까운 형태</b>로 바꿔서 내고, 문제 창 위쪽에 "고른 형태의 문제가 없어 ○○형으로 냈어요"라고 작게 알려 줍니다. 문제가 안 나오는 일은 없습니다.</p>
+  <div class="box tip"><h4>이렇게 골라 보세요</h4>
+    <ul style="margin:0">
+      <li><b>단원 마무리</b>: 방금 배운 단원 하나만 켜고 "★ 쉬움"으로 시작한 뒤 "★★ 보통", "★★★ 어려움"으로 올립니다.</li>
+      <li><b>학기말 총정리</b>: 단원을 모두 켜고 "★★ 보통"으로 열쇠 모아 탈출하기나 말판 레이스를 합니다.</li>
+      <li><b>읽기 연습</b>: 문제 형태에서 <b>문장형</b>만 켜면 모든 단원이 짧은 이야기 문제로 나옵니다.</li>
+      <li><b>짧은 자투리 시간</b>: 폭탄 돌리기(5분)나 숫자 카드 미션 한두 판을 합니다.</li>
+    </ul>
+  </div>
+  <p class="small">처음 화면 아래쪽 "단원별 난이도와 문제 형태 보기"를 누르면 위 표를 화면에서도 볼 수 있습니다.</p>
+</section>
+
+<!-- 3. 문제 창 -->
+<section class="page">
+  <h2><span class="no">3</span>문제 창 쓰는 법</h2>
+  <p>열쇠, 땅따먹기, 말판 레이스는 모둠이 칸을 고르면 <b>문제 창</b>이 뜹니다. 문제 창은 세 단계로 진행됩니다.</p>
+  <div class="two">
+    <figure><img src="img/04_qm_ask.png" alt="문제 창"><figcaption>① 문제가 뜨면 차례인 모둠이 답을 말합니다. 왼쪽 위에 단원, 난이도(★), 문제 형태가, 오른쪽 위에 차례 모둠이 표시됩니다.</figcaption></figure>
+    <figure><img src="img/05_qm_steal.png" alt="가로채기"><figcaption>② <b>× 틀렸어요</b>를 누르면 가로채기 기회가 생깁니다. 손을 든 모둠 이름을 누릅니다.</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure><img src="img/06_qm_done.png" alt="정답 공개"><figcaption>③ 정답과 풀이가 나옵니다. <b>계속하기 ▶</b> 또는 Enter 키로 게임판에 돌아갑니다.</figcaption></figure>
+    <div>
+      <h3>단추 정리</h3>
+      <table>
+        <tbody>
+          <tr><th>가− / 가+</th><td>문제 글자와 그림을 작게, 크게 합니다. 화면에 꽉 차면 가+가 흐려집니다.</td></tr>
+          <tr><th>○ 맞았어요</th><td>차례 모둠의 답이 맞을 때 누릅니다. 정답이 공개되고 보상(열쇠·땅·주사위)이 주어집니다.</td></tr>
+          <tr><th>× 틀렸어요</th><td>가로채기가 켜져 있으면 다른 모둠에게 기회가 넘어갑니다. 꺼져 있으면 정답을 함께 확인합니다.</td></tr>
+          <tr><th>정답 보기</th><td>채점 전에 정답만 먼저 보여 줍니다. 정답을 본 뒤에는 가로채기를 할 수 없습니다.</td></tr>
+          <tr><th>가로채기 없이 정답 보기</th><td>아무 모둠도 손을 들지 않을 때 누릅니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="box tip"><h4>채점할 때 알아 두세요</h4>
+    <ul style="margin:0">
+      <li>답이 여러 개인 문제(예: 곱이 같은 곱셈구구 모두 찾기)는 화면의 답을 <b>모두</b> 말해야 정답으로 해 주세요. 하나만 말했을 때 인정할지는 미리 정해 두면 좋습니다.</li>
+      <li>단위(cm, 명, 분)를 빠뜨렸을 때의 기준도 미리 약속해 두면 다툼이 줄어듭니다.</li>
+      <li>풀이는 2학년 교과서 표현에 맞추어 짧게 쓰여 있습니다. 정답 공개 뒤 함께 소리 내어 읽으면 복습이 됩니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. 재미 요소 -->
+<section class="page">
+  <h2><span class="no">4</span>재미 요소 5가지와 8차시 운영</h2>
+  <h3>① 우리 반 모험 지도</h3>
+  <div class="two">
+    <figure><img src="img/15_map.png" alt="모험 지도"><figcaption>차시마다 한 정류장씩 나아갑니다. 처음 화면의 지도 띠나 게임 결과 창의 <b>모험 지도</b>로 엽니다.</figcaption></figure>
+    <figure><img src="img/16_chest.png" alt="보물 상자"><figcaption>8차시를 마치면 보물 상자가 열리고, 선생님이 적어 둔 보물이 나타납니다.</figcaption></figure>
+  </div>
+  <ol>
+    <li>1차시 전에 지도를 열고 <b>우리 반 보물</b>(예: 자유 놀이 시간)을 적어 둡니다.</li>
+    <li>수업 끝에 반 친구들과 오늘을 돌아보며 별을 켭니다. <b>문제지를 끝까지 풀었어요 · 서로 도왔어요 · 게임을 즐겁게 했어요</b></li>
+    <li><b>출발!</b>을 누르면 모둠 캐릭터들이 다음 정류장으로 걸어갑니다. 별이 적어도 반드시 나아갑니다.</li>
+    <li>잘못 눌렀으면 <b>한 칸 되돌리기</b>를 누릅니다.</li>
+  </ol>
+  <h3>② 모둠 이름과 캐릭터</h3>
+  <div class="two">
+    <figure><img src="img/17_teams.png" alt="모둠 꾸미기"></figure>
+    <div>
+      <p>처음 화면의 <b>모둠 꾸미기</b>에서 이름(6글자까지), 캐릭터, 모둠 인원을 정합니다. 모든 게임의 점수판, 말판의 말, 모험 지도에 똑같이 나옵니다.</p>
+      <p>1차시에 3분쯤 시간을 주어 모둠끼리 정하게 하고, 저장된 이름을 8차시까지 씁니다. 이름을 못 정한 모둠은 <b>추천 이름</b>을 눌러 줍니다.</p>
+      <p class="small">인원은 발표자 뽑기에 쓰입니다. 모둠 안에서 1번부터 번호를 정해 두세요.</p>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <h3 style="margin-top:0">③ 발표자 뽑기 · ④ 찬스 카드 · ⑤ 황금 문제</h3>
+  <div class="two">
+    <figure><img src="img/18_fun.png" alt="찬스 카드를 쓴 문제 창"><figcaption>발표할 친구를 뽑고 힌트 카드를 쓴 모습</figcaption></figure>
+    <figure><img src="img/19_gold.png" alt="황금 문제"><figcaption>노란 테두리로 나오는 황금 문제</figcaption></figure>
+  </div>
+  <table>
+    <tbody>
+      <tr><th>발표할 친구 뽑기</th><td>그 모둠에서 답을 말할 친구의 번호를 뽑습니다. 모두 한 번씩 나올 때까지 같은 번호가 나오지 않습니다. 탑 쌓기와 숫자 카드에서는 모든 모둠의 같은 번호를, 몸 시계에서는 두 친구를 뽑습니다. 결석한 친구가 나오면 한 번 더 누릅니다.</td></tr>
+      <tr><th>찬스 카드</th><td>열쇠, 땅따먹기, 말판에서 모둠마다 <b>게임당 한 번씩</b> 씁니다. <b>힌트</b>는 푸는 방법을 알려 줍니다(답은 나오지 않습니다). <b>친구 도움</b>은 다른 모둠 친구 한 명에게 30초 동안 도움을 받습니다. <b>보너스</b>는 문제를 풀기 전에 눌러 두고, 맞히면 아래 효과를 받습니다. 틀리면 카드는 사라집니다.</td></tr>
+      <tr><th>황금 문제</th><td>가끔 저절로 나옵니다. 가장 뒤처진 모둠에게 조금 더 자주 나오고, 두 번 잇달아 나오지는 않습니다. 가로챈 모둠은 보너스를 받지 않습니다.</td></tr>
+      <tr><th>보너스 효과</th><td><b>열쇠</b> 번호 한 번 더 고르기 · <b>땅따먹기</b> 땅 점수 2배 · <b>말판</b> 주사위 수의 2배만큼 가기 · <b>탑 쌓기</b>(황금 문제만) 맞힌 모둠마다 2층</td></tr>
+    </tbody>
+  </table>
+  <h3>8차시 운영 예시 (문제지 20분 + 게임판 20분)</h3>
+  <table style="font-size:9pt">
+    <thead><tr><th>차시</th><th>문제지 20분</th><th>게임 20분</th><th>설정</th></tr></thead>
+    <tbody>
+      <tr><th>1</th><td>덧셈과 뺄셈</td><td>모둠 꾸미기(3분) → 다 함께 탑 쌓기</td><td>쉬움, 5문제</td></tr>
+      <tr><th>2</th><td>네 자리 수</td><td>숫자 카드 미션</td><td>4~5판</td></tr>
+      <tr><th>3</th><td>곱셈구구</td><td>폭탄 돌리기 → 숫자 카드 미션(곱셈구구)</td><td>10분 + 5분</td></tr>
+      <tr><th>4</th><td>길이 재기</td><td>땅따먹기</td><td>15분 뒤 게임 끝내고 점수 보기</td></tr>
+      <tr><th>5</th><td>시각과 시간</td><td>몸으로 시계 만들기 → 폭탄 돌리기</td><td>10분 + 5분</td></tr>
+      <tr><th>6</th><td>표와 그래프</td><td>징검다리 릴레이</td><td>2판</td></tr>
+      <tr><th>7</th><td>규칙 찾기</td><td>주사위 말판 레이스</td><td>짧게(18칸)</td></tr>
+      <tr><th>8</th><td>모두 섞기</td><td>열쇠 모아 탈출하기 → 보물 상자 열기</td><td>쉬움(열쇠 2개)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">게임 20분은 규칙 2분, 게임 15분, 정리와 모험 지도 3분으로 나누면 알맞습니다. 다른 모둠 차례에도 화이트보드에 답을 쓰게 하면 기다리는 시간이 줄어듭니다.</p>
+</section>
+
+<!-- 5. 게임 -->
+<section class="page">
+  <h2><span class="no">5</span>게임 8가지 진행 방법</h2>
+  <p class="small">시간은 4모둠 기준의 대략적인 길이입니다. 게임마다 설명 화면에서 선택 사항을 바꿀 수 있습니다.</p>
+
+  <div class="game" style="--c:#9A6A00">
+    <div class="head"><span class="n">01</span><h3>열쇠 모아 탈출하기</h3></div>
+    <div class="meta"><span><b>시간</b> 25~35분</span><span><b>방식</b> 차례로 고르기 · 가로채기</span></div>
+    <div class="cols">
+      <figure><img src="img/03_keys_board.png" alt="열쇠 게임"></figure>
+      <div>
+        <ol>
+          <li>모둠마다 돌아가며 1~25번 중 번호 하나를 고릅니다.</li>
+          <li>문제를 맞히면 열쇠 하나를 받습니다.</li>
+          <li><b>서로 다른 열쇠</b>를 정해진 개수(쉬움 2개 · 보통 3개 · 어려움 4개)만큼 먼저 모은 모둠이 탈출합니다.</li>
+          <li>번호를 다 고를 때까지 아무도 탈출하지 못하면 열쇠 종류가 많은 모둠이 이깁니다.</li>
+        </ol>
+        <p><b>선택 사항</b> 난이도 · 열쇠 종류(단원별 / 무작위) · 특별 칸(넣기 / 빼기) · 가로채기(켜기 / 끄기)</p>
+        <p><b>특별 칸</b>: 선물(없는 열쇠 하나 받기), 자석(다른 모둠 열쇠 하나 가져오기), 한 번 더, 쉬어 가기</p>
+        <p class="small">단원별 열쇠는 단원마다 열쇠 색이 달라, 여러 단원을 골고루 풀어야 탈출할 수 있습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game" style="--c:#C8336A">
+    <div class="head"><span class="n">02</span><h3>땅따먹기</h3></div>
+    <div class="meta"><span><b>시간</b> 25~30분</span><span><b>방식</b> 작전 · 가로채기 · 난이도 고르기</span></div>
+    <div class="cols">
+      <figure><img src="img/07_land.png" alt="땅따먹기"></figure>
+      <div>
+        <ol>
+          <li>모둠마다 돌아가며 땅 한 칸을 고릅니다. 칸의 도트 그림이 단원입니다.</li>
+          <li>바깥 칸 1점, 안쪽 칸 2점, 가운데 ★칸 3점입니다. 안쪽일수록 문제가 어렵습니다.</li>
+          <li>우리 땅 3칸을 가로·세로·대각선으로 이으면 <b>보너스 2점</b>입니다.</li>
+          <li>틀린 칸은 가로채거나 나중에 다시 고를 수 있습니다.</li>
+          <li><b>게임 끝내고 점수 보기</b>를 누르면 순위가 나옵니다.</li>
+        </ol>
+        <p><b>난이도</b> 쉬움: 바깥·안쪽 쉬움, 가운데 보통 · 보통: 바깥 쉬움, 안쪽 보통, 가운데 어려움 · 어려움: 바깥 보통, 안쪽·가운데 어려움</p>
+        <p class="small">쉬운 바깥 칸을 먼저 모을지, 점수가 큰 안쪽 칸에 도전할지 모둠끼리 작전을 짜게 해 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="game" style="--c:#2369C2">
+    <div class="head"><span class="n">03</span><h3>징검다리 릴레이</h3></div>
+    <div class="meta"><span><b>시간</b> 한 판 5~8분</span><span><b>방식</b> 모든 모둠 동시 풀이 · 모둠 전원 참여</span></div>
+    <div class="cols">
+      <figure><img src="img/08_chain.png" alt="징검다리"></figure>
+      <div>
+        <ol>
+          <li>모든 모둠이 같은 징검다리를 동시에 풉니다.</li>
+          <li><b>앞 돌의 답</b>이 다음 돌 문제에 들어갑니다. (①의 답, ②의 답…)</li>
+          <li>모둠 친구들이 한 명씩 돌아가며 돌 하나씩 풉니다.</li>
+          <li><b>정답 하나씩 보기</b>로 확인하며 맞힌 돌 하나에 1점씩 아래 점수판에 더합니다.</li>
+        </ol>
+        <p><b>난이도</b> 쉬움: 돌 3개 · 5분 / 보통: 돌 4개 · 3분 / 어려움: 돌 5개 · 2분<br><b>선택 사항</b> 제한 시간(켜기 / 끄기)</p>
+        <p class="small">종이에 ①, ②, ③… 칸을 미리 만들게 하세요. 앞 답이 틀리면 뒤도 틀리므로 서로 확인하는 습관이 생깁니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game" style="--c:#7B4FD0">
+    <div class="head"><span class="n">04</span><h3>다 함께 탑 쌓기</h3></div>
+    <div class="meta"><span><b>시간</b> 15~20분</span><span><b>방식</b> 반 전체 협동 · 화이트보드 동시 공개</span></div>
+    <div class="cols">
+      <figure><img src="img/09_tower.png" alt="탑 쌓기"></figure>
+      <div>
+        <ol>
+          <li>모든 모둠이 같은 문제를 풀고 답을 화이트보드에 씁니다.</li>
+          <li>"하나, 둘, 셋!"에 모두 들어 올리고 <b>정답 공개</b>를 누릅니다.</li>
+          <li>맞힌 모둠 수를 누르면 그만큼 탑이 올라갑니다.</li>
+          <li>마지막 문제까지 <b>목표 층</b>에 닿으면 성공입니다. 목표 층은 난이도에 따라 쉬움 60%, 보통 70%, 어려움 80%입니다.</li>
+        </ol>
+        <p><b>선택 사항</b> 난이도 · 문제 수(5·10·15문제)</p>
+        <p class="small">경쟁이 부담스러운 반, 학기 첫 복습 시간에 좋습니다. 틀린 모둠을 탓하지 않도록 "우리 반 탑"임을 강조해 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="game" style="--c:#0B8378">
+    <div class="head"><span class="n">05</span><h3>몸으로 시계 만들기</h3></div>
+    <div class="meta"><span><b>시간</b> 10분</span><span><b>방식</b> 몸 활동 · 시각과 시간 전용</span></div>
+    <div class="cols">
+      <figure><img src="img/10_human.png" alt="몸 시계"></figure>
+      <div>
+        <ol>
+          <li>차례 모둠에서 두 친구가 앞으로 나옵니다.</li>
+          <li>한 명은 <b>긴바늘</b>, 한 명은 <b>짧은바늘</b>이 되어 팔로 시각을 만듭니다.</li>
+          <li>나머지 친구들은 "조금 더!"처럼 말로 돕습니다.</li>
+          <li><b>정답 시계 보기</b>로 확인하고, 같으면 <b>○ 성공! +1점</b>을 누릅니다.</li>
+        </ol>
+        <p><b>난이도</b> 쉬움(몇 시, 몇 시 30분) · 보통(5분 단위) · 어려움(몇 시 몇 분 전·몇 분 뒤)</p>
+        <p class="small">짧은바늘이 숫자 사이에 있어야 하는 점(예: 3시 30분)을 짚어 주세요. 바닥이나 칠판에 큰 숫자판을 붙이면 좋습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game" style="--c:#D2561A">
+    <div class="head"><span class="n">06</span><h3>주사위 말판 레이스</h3></div>
+    <div class="meta"><span><b>시간</b> 20~30분</span><span><b>방식</b> 주사위 · 사다리와 미끄럼틀 · 역전 가능</span></div>
+    <div class="cols">
+      <figure><img src="img/11_race.png" alt="말판 레이스"><img src="img/11b_race_banner.png" alt="특별 칸 알림" style="margin-top:2mm"></figure>
+      <div>
+        <ol>
+          <li>풀밭 위의 구불구불한 길이 말판입니다. 모둠마다 도트 캐릭터 말이 <b>출발</b> 칸에 섭니다.</li>
+          <li>차례 모둠은 <b>문제 받기</b>를 눌러 말이 선 칸의 단원 문제를 풉니다. 칸 색과 그림이 단원입니다.</li>
+          <li>맞히면 <b>주사위 굴리기!</b>를 누릅니다. 주사위가 몇 번 구르다 멈추고, 말이 한 칸씩 걸어갑니다. 틀리면 그 자리에 있습니다.</li>
+          <li>특별 칸: <b>사다리</b>(적힌 번호 칸으로 올라가기), <b>미끄럼틀</b>(적힌 번호 칸으로 내려가기), <b>한 번 더</b>(문제 한 번 더), <b>쉬어 가기</b>(다음 차례 한 번 쉬기)</li>
+          <li><b>도착</b> 칸에 가장 먼저 들어간 모둠이 이기고, 축하 화면과 순위가 나옵니다.</li>
+        </ol>
+        <p>오른쪽 칸에 <b>차례 모둠</b>, <b>도착까지 남은 칸</b>, 지금 할 일(1. 문제 풀기 → 2. 주사위 굴리기 → 3. 말 움직이기)이 크게 나옵니다.</p>
+        <p><b>난이도</b> 쉬움: 사다리가 많음 · 보통: 반반 · 어려움: 미끄럼틀이 많음 (문제 수준도 함께 바뀝니다)<br><b>선택 사항</b> 말판 길이(18·24·30칸) · 특별 칸(넣기 / 빼기)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="game" style="--c:#C8283A">
+    <div class="head"><span class="n">07</span><h3>폭탄 돌리기</h3></div>
+    <div class="meta"><span><b>시간</b> 5~10분</span><span><b>방식</b> 짧은 활동 · 외우기 · 모둠별 동시 진행</span></div>
+    <div class="cols">
+      <figure><img src="img/12_bomb.png" alt="폭탄 돌리기"></figure>
+      <div>
+        <ol>
+          <li>모둠별로 둥글게 앉아 공(또는 지우개)을 준비합니다.</li>
+          <li><b>시작!</b>을 누르면 공을 옆 친구에게 넘기며 화면의 단이나 수를 차례로 말합니다.</li>
+          <li>폭탄은 무작위로 터집니다(쉬움 25~45초 · 보통 15~35초 · 어려움 10~25초). 그때 <b>공을 든 친구</b>가 미션을 풉니다.</li>
+          <li>어려우면 모둠 친구들이 함께 도와도 됩니다.</li>
+        </ol>
+        <p><b>선택 사항</b> 난이도(터지는 시간과 미션 수준) · 나올 판(여러 개 고르기): 2~9단 · 시계 5분씩 · 네 자리 수 뛰어 세기(100씩, 10씩)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game" style="--c:#1F8A3E">
+    <div class="head"><span class="n">08</span><h3>숫자 카드 미션</h3></div>
+    <div class="meta"><span><b>시간</b> 한 판 2~3분</span><span><b>방식</b> 모둠 토의 · 동시 풀이</span></div>
+    <div class="cols">
+      <figure><img src="img/13_cards.png" alt="숫자 카드"></figure>
+      <div>
+        <ol>
+          <li>숫자 카드 4장과 미션이 나옵니다.</li>
+          <li>모둠이 함께 카드로 식이나 수를 만들어 종이에 씁니다.</li>
+          <li><b>정답 공개</b>를 누르고 맞힌 모둠에 1점을 줍니다. 답이 여러 개일 수 있습니다.</li>
+        </ol>
+        <p><b>미션</b> 가장 큰 합·작은 합, 가장 큰 차·작은 차, 목표 수에 가까운 합, 합이 □가 되는 식, 곱셈구구(카드 2장), 가장 큰·작은 네 자리 수, 목표에 가까운 네 자리 수</p>
+        <p><b>난이도</b> 쉬움: 가장 큰·작은 합, 곱셈구구, 가장 큰·작은 네 자리 수 · 보통: 가장 큰·작은 차와 합이 □가 되는 식이 더해짐 · 어려움: 모든 미션</p>
+        <p class="small">"골고루"를 고르면 처음 화면에서 켠 단원(덧셈과 뺄셈, 곱셈구구, 네 자리 수)과 난이도에 맞는 미션만 나옵니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 단원별 예시 -->
+<section class="page">
+  <h2><span class="no">6</span>단원별 문제 예시</h2>
+  <p>문제는 할 때마다 새로 만들어집니다. 아래는 예시 화면입니다. 그림이 필요한 문제는 시계, 줄자, 표, 그래프, 쌓기나무 그림이 함께 나옵니다.</p>
+  <div class="two">
+    <figure><img src="img/u_add.png" alt=""><figcaption>덧셈과 뺄셈 (보통: 받아내림)</figcaption></figure>
+    <figure><img src="img/u_num4.png" alt=""><figcaption>네 자리 수 (쉬움: 수 모형)</figcaption></figure>
+    <figure><img src="img/u_mul.png" alt=""><figcaption>곱셈구구 (묶음 그림)</figcaption></figure>
+    <figure><img src="img/u_len.png" alt=""><figcaption>길이 재기 (줄자 그림)</figcaption></figure>
+    <figure><img src="img/u_time2.png" alt=""><figcaption>시각과 시간 (시계 그림)</figcaption></figure>
+    <figure><img src="img/u_graph.png" alt=""><figcaption>표와 그래프 (○ 그래프)</figcaption></figure>
+    <figure><img src="img/u_rule.png" alt=""><figcaption>규칙 찾기 (달력)</figcaption></figure>
+    <figure><img src="img/u_rule2.png" alt=""><figcaption>규칙 찾기 (쌓기나무)</figcaption></figure>
+  </div>
+  <p class="small">정답을 공개하면 풀이가 함께 나옵니다. 어려움 문제는 설명이 두세 줄로 이어집니다.</p>
+</section>
+
+<section class="page">
+  <h2><span class="no">6-2</span>표가 나오는 규칙 문제와 새 문제 형태</h2>
+  <p>덧셈표·곱셈표·달력의 규칙을 묻는 문제에는 <b>실제 표</b>가 함께 나옵니다. 화살표 방향의 칸에는 색이 칠해져 있고, 표 위에 "색칠한 칸: ↘ 방향"처럼 적혀 있습니다.</p>
+  <div class="two">
+    <figure><img src="img/n_r9_add.png" alt=""><figcaption>덧셈표: ↘ 방향으로 몇씩 커질까요? (쉬움)</figcaption></figure>
+    <figure><img src="img/n_r9_fold.png" alt=""><figcaption>곱셈표: ↘ 선을 따라 접으면 빨간 테두리 두 칸은? (어려움)</figcaption></figure>
+    <figure><img src="img/n_r5.png" alt=""><figcaption>곱셈표: 색칠한 단은 몇씩 커질까요? (보통)</figcaption></figure>
+    <figure><img src="img/n_g5.png" alt=""><figcaption>표와 그래프 비교 문제에도 같은 자료의 표와 그래프가 나옵니다.</figcaption></figure>
+  </div>
+  <h3>새로 생긴 문장형 · 고르기형 문제</h3>
+  <div class="two">
+    <figure><img src="img/n_story.png" alt=""><figcaption>문장형: 곱셈구구 두 번 계산하는 이야기 (어려움)</figcaption></figure>
+    <figure><img src="img/n_story2.png" alt=""><figcaption>문장형: 시각과 시간 이야기 (보통)</figcaption></figure>
+    <figure><img src="img/n_choice.png" alt=""><figcaption>고르기형: 계산 결과가 가장 큰(작은) 것 고르기</figcaption></figure>
+    <figure><img src="img/n_alt.png" alt=""><figcaption>고른 형태가 없을 때: 머리말에 바꾼 형태를 작게 알려 줍니다.</figcaption></figure>
+  </div>
+  <p class="small">이야기 문제의 이름(지호, 수아, 지아, 서아, 유나, 다희, 하리, 도희)은 받침이 없어 "는/가/를"이 자연스럽게 붙도록 골랐습니다.</p>
+</section>
+
+<!-- 7. 운영 팁 -->
+<section class="page">
+  <h2><span class="no">7</span>수업 운영 팁과 자주 묻는 질문</h2>
+  <h3>운영 팁</h3>
+  <ul>
+    <li><b>답 말하는 사람 돌리기</b>: <b>발표할 친구 뽑기</b>를 쓰면 모두가 골고루 발표합니다. 답을 정할 시간을 준 다음에 뽑아 주세요.</li>
+    <li><b>생각 시간</b>: 처음엔 "없음"으로 빠르게, 익숙해지면 30초로 바꿔 모두가 생각할 시간을 줍니다.</li>
+    <li><b>풀이 읽기</b>: 정답 공개 뒤 풀이를 한 번 함께 읽고 넘어가면 복습 효과가 커집니다.</li>
+    <li><b>점수보다 과정</b>: 가로채기에서 틀려도 점수를 잃지 않습니다. 손을 든 용기를 칭찬해 주세요.</li>
+    <li><b>시간 조절</b>: 말판은 18칸, 탑은 5문제, 징검다리는 난이도 "쉬움"(돌 3개)으로 하면 짧게 끝낼 수 있습니다.</li>
+    <li><b>모둠별 수준 차이</b>: 반 전체가 힘든 단원은 그 게임의 난이도만 "쉬움"으로 낮추고, 다른 게임은 그대로 둘 수 있습니다.</li>
+  </ul>
+  <h3>자주 묻는 질문</h3>
+  <table>
+    <tbody>
+      <tr><th>글자 모양이 평범하게 나와요</th><td>제목 글꼴(배민 주아)과 읽기 글꼴(프리텐다드)은 인터넷에서 불러옵니다. 인터넷이 없으면 컴퓨터 기본 글꼴로 바뀌지만 게임은 그대로 할 수 있습니다.</td></tr>
+      <tr><th>화면 아래가 잘려요</th><td>전체 화면을 켜 보세요. 그래도 잘리면 Ctrl 키와 − 키를 눌러 브라우저 화면을 조금 줄입니다. (Ctrl + 0으로 원래대로)</td></tr>
+      <tr><th>점수를 잘못 눌렀어요</th><td>징검다리, 숫자 카드, 몸 시계는 점수판의 +, − 단추로 고칠 수 있습니다. 열쇠, 땅, 말판은 고칠 수 없으니 채점 단추를 천천히 눌러 주세요.</td></tr>
+      <tr><th>같은 문제가 또 나와요?</th><td>최근 나온 문제는 피해서 새로 만듭니다. 다만 답이 같은 다른 문제는 나올 수 있습니다.</td></tr>
+      <tr><th>소리가 안 나요</th><td>오른쪽 위 "소리 켬"인지 확인하고, 컴퓨터 음량을 확인합니다. 첫 클릭 뒤부터 소리가 납니다.</td></tr>
+      <tr><th>어두운 화면이 보기 어려워요</th><td>처음 화면의 "화면 색"에서 밝은 화면을 고릅니다.</td></tr>
+      <tr><th>다른 컴퓨터에서 쓰려면?</th><td>html 파일 하나만 옮기면 됩니다. 설정, 모둠 이름, 모험 지도는 컴퓨터마다 따로 저장되어 함께 옮겨지지 않습니다. 8차시 동안 <b>같은 컴퓨터, 같은 브라우저</b>를 쓰세요.</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><h4>글꼴 출처</h4>배민 주아(Jua, 우아한형제들) · 프리텐다드(Pretendard, orioncactus) — 모두 SIL 오픈 폰트 라이선스(OFL)로 자유롭게 쓸 수 있습니다.</div>
+</section>
+
+</body>
+</html>

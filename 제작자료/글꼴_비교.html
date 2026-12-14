@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임판 글꼴 비교</title>
+<!-- 미리 보기 전용: 글꼴 파일은 받지 않고 CDN 링크로만 불러와요 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Do+Hyeon&family=Gowun+Dodum&display=swap">
+<style>
+  :root{--ink:#1B1B2F; --ink2:#4A4862; --bg:#F2EEDF; --card:#FFFFFF; --line:#1B1B2F; --hi:#9A6A00; --ok:#14843E}
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard Variable','Pretendard','Malgun Gothic',sans-serif; word-break:keep-all; line-height:1.5}
+  header{padding:28px 40px 8px}
+  header h1{margin:0 0 6px; font-size:30px}
+  header p{margin:0; color:var(--ink2); font-size:17px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(560px,1fr)); gap:22px; padding:20px 40px}
+  .card{background:var(--card); box-shadow:0 0 0 4px var(--line), 8px 8px 0 4px #C9C0A0; padding:18px 22px 20px; display:flex; flex-direction:column; gap:10px}
+  .card.now{box-shadow:0 0 0 4px var(--hi), 8px 8px 0 4px #C9C0A0}
+  .meta{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; font-family:'Pretendard Variable','Pretendard',sans-serif}
+  .meta h2{margin:0; font-size:20px}
+  .tag{font-size:14px; font-weight:700; padding:1px 8px; background:#E5DFC8}
+  .tag.now{background:var(--hi); color:#fff}
+  .sample .title{font-size:38px; line-height:1.2}
+  .sample .big{font-size:64px; line-height:1.15; text-align:center; margin:2px 0}
+  .sample .q{font-size:25px; line-height:1.5}
+  .sample .btns{display:flex; gap:12px; flex-wrap:wrap}
+  .sample .btn{font-size:21px; padding:8px 18px; background:#1B1B2F; color:#FFFBEA; box-shadow:4px 4px 0 2px #C9C0A0}
+  .sample .btn.ok{background:var(--ok); color:#fff}
+  .sample .small{font-size:16px; color:var(--ink2); margin-top:8px}
+  .info{font-family:'Pretendard Variable','Pretendard',sans-serif; font-size:15px; color:var(--ink2); border-top:3px dotted #8C87A8; padding-top:8px}
+  .info b{color:var(--ink)}
+  .status{font-size:14px; font-weight:700}
+  .status.ok{color:var(--ok)} .status.no{color:#C8283A}
+  h2.sec{padding:10px 40px 0; margin:0; font-size:24px}
+  .combo{padding:12px 40px 40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(560px,1fr)); gap:22px}
+  table{border-collapse:collapse; margin:10px 40px 30px; background:#fff; font-size:15px}
+  th,td{border:2px solid #8C87A8; padding:6px 10px; text-align:left; vertical-align:top}
+  th{background:#E5DFC8}
+</style>
+</head>
+<body>
+<header>
+  <h1>게임판 글꼴 비교</h1>
+  <p>같은 예문을 후보 글꼴로 나란히 보여 줘요. 교실 뒤에서 읽히는지 보려면 이 화면을 TV나 전자칠판에 띄워 보세요.<br>
+  모든 후보는 무료이고 SIL 오픈 폰트 라이선스(OFL 1.1)예요. 수업 자료에 쓰고 웹에 연결(임베드)할 수 있어요. 글꼴 파일만 따로 파는 것은 안 돼요.</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<h2 class="sec">추천 조합 미리 보기 (제목·숫자 글꼴 + 문제 글꼴)</h2>
+<div class="combo" id="combo"></div>
+
+<h2 class="sec">후보 정보</h2>
+<table>
+  <tr><th>글꼴</th><th>라이선스</th><th>불러오는 주소 (CDN)</th><th>확인한 곳</th></tr>
+  <tr><td>갈무리11 · 갈무리14 (지금 글꼴)</td><td>SIL OFL 1.1</td><td>cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css</td><td>github.com/quiple/galmuri</td></tr>
+  <tr><td>Neo둥근모</td><td>SIL OFL 1.1</td><td>cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css</td><td>github.com/neodgm/neodgm, neodgm-webfont</td></tr>
+  <tr><td>배민 주아 (Jua)</td><td>SIL OFL 1.1</td><td>fonts.googleapis.com (family=Jua)</td><td>github.com/google/fonts/tree/main/ofl/jua</td></tr>
+  <tr><td>배민 도현 (Do Hyeon)</td><td>SIL OFL 1.1</td><td>fonts.googleapis.com (family=Do+Hyeon)</td><td>github.com/google/fonts/tree/main/ofl/dohyeon</td></tr>
+  <tr><td>고운돋움 (Gowun Dodum)</td><td>SIL OFL 1.1</td><td>fonts.googleapis.com (family=Gowun+Dodum)</td><td>github.com/google/fonts/tree/main/ofl/gowundodum</td></tr>
+  <tr><td>프리텐다드 (지금 문제 글꼴)</td><td>SIL OFL 1.1</td><td>cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9</td><td>github.com/orioncactus/pretendard</td></tr>
+</table>
+
+<script>
+const S = {
+  title: '모둠 수학 복습 게임판',
+  big: '7 × 8 = □',
+  q: '한 접시에 딸기가 4개씩 있어요. 접시 6개에 있는 딸기는 모두 몇 개일까요?',
+  btn: ['게임 시작 ▶', '○ 맞았어요'],
+  small: '1모둠 차례 · ★★ 보통 · 도착까지 12칸',
+};
+const FONTS = [
+  { fam: 'Galmuri11', name: '갈무리11', kind: '도트(픽셀)', now: true, check: '16px Galmuri11',
+    feel: '지금 쓰는 도트 글꼴. 게임기 느낌이 가장 강해요.', good: '게임판 분위기와 꼭 맞아요. 숫자와 기호가 또렷해요.', bad: '획이 가늘고 네모져서 긴 문장은 읽기 조금 힘들어요. 큰 화면에서 받침이 뭉쳐 보일 수 있어요.' },
+  { fam: 'Galmuri14', name: '갈무리14', kind: '도트(픽셀)', check: '16px Galmuri14',
+    feel: '갈무리와 같은 모양이지만 글자 틀이 더 커요.', good: '지금 디자인을 그대로 두면서 글자를 키운 효과가 있어요. 받침이 덜 뭉쳐요.', bad: '여전히 도트 글꼴이라 문장형 문제에는 맞지 않아요.' },
+  { fam: 'NeoDunggeunmo', name: 'Neo둥근모', kind: '도트(픽셀)', check: '16px NeoDunggeunmo',
+    feel: '옛날 컴퓨터 화면 같은 둥근 도트 글꼴이에요.', good: '획이 굵고 둥글어서 갈무리보다 읽기 쉬워요. 글자 수가 많아요.', bad: '한 가지 굵기뿐이에요. 작은 크기에서는 흐릿해 보일 수 있어요.' },
+  { fam: 'Jua', name: '배민 주아', kind: '굵은 둥근 글꼴', check: '16px Jua',
+    feel: '손글씨처럼 둥글고 귀여운 굵은 글꼴이에요.', good: '아이들이 친근하게 느껴요. 제목, 단추, 큰 숫자가 멀리서도 잘 보여요.', bad: '한 가지 굵기뿐이에요. 긴 문장은 조금 빽빽해 보여요. 도트 느낌은 사라져요.' },
+  { fam: 'Do Hyeon', name: '배민 도현', kind: '굵은 제목 글꼴', check: '16px "Do Hyeon"',
+    feel: '반듯하고 굵은 간판 글씨 느낌이에요.', good: '숫자와 기호가 크고 분명해요. 게임 제목에 힘이 있어요.', bad: '글자 폭이 좁아서 긴 문장에는 맞지 않아요. 한 가지 굵기뿐이에요.' },
+  { fam: 'Gowun Dodum', name: '고운돋움', kind: '본문 글꼴', check: '16px "Gowun Dodum"',
+    feel: '부드럽고 단정한 본문용 글꼴이에요.', good: '문장형 문제를 읽기 편해요. 글자 사이가 넉넉해요.', bad: '획이 가늘어 교실 뒤에서는 굵기가 아쉬울 수 있어요. 한 가지 굵기뿐이에요.' },
+  { fam: 'Pretendard Variable', name: '프리텐다드', kind: '본문 글꼴', now: true, check: '16px "Pretendard Variable"',
+    feel: '지금 문제와 긴 글에 쓰는 글꼴이에요.', good: '굵기를 고를 수 있어 문장형 문제가 가장 또렷해요.', bad: '게임 느낌은 거의 없어요.' },
+];
+const card = (f) => `<div class="card ${f.now ? 'now' : ''}"><div class="meta"><h2>${f.name}</h2><span class="tag">${f.kind}</span>${f.now ? '<span class="tag now">지금 쓰는 글꼴</span>' : ''}<span class="status" data-fam='${f.fam}'>불러오는 중…</span></div>
+  <div class="sample" style="font-family:'${f.fam}', sans-serif"><div class="title">${S.title}</div><div class="big">${S.big}</div><div class="q">${S.q}</div>
+  <div class="btns"><span class="btn">${S.btn[0]}</span><span class="btn ok">${S.btn[1]}</span></div><div class="small">${S.small}</div></div>
+  <div class="info"><b>느낌</b> ${f.feel}<br><b>좋은 점</b> ${f.good}<br><b>아쉬운 점</b> ${f.bad}</div></div>`;
+document.getElementById('grid').innerHTML = FONTS.map(card).join('');
+const COMBO = [
+  { t: 'Galmuri14', b: 'Pretendard Variable', name: '추천 1: 갈무리14 + 프리텐다드', why: '지금 모습은 그대로 두고, 도트 글자만 한 단계 크게 바꿔요. 바꿀 것이 가장 적어요.' },
+  { t: 'Jua', b: 'Pretendard Variable', name: '추천 2: 배민 주아 + 프리텐다드', why: '도트 느낌은 줄지만, 제목과 숫자가 가장 읽기 쉬워요. 저학년이 친근하게 느껴요.' },
+];
+document.getElementById('combo').innerHTML = COMBO.map((c) => `<div class="card"><div class="meta"><h2>${c.name}</h2></div>
+  <div class="sample"><div class="title" style="font-family:'${c.t}'">${S.title}</div><div class="big" style="font-family:'${c.t}'">${S.big}</div>
+  <div class="q" style="font-family:'${c.b}'; font-weight:600">${S.q}</div><div class="btns" style="font-family:'${c.t}'"><span class="btn">${S.btn[0]}</span><span class="btn ok">${S.btn[1]}</span></div></div>
+  <div class="info">${c.why}</div></div>`).join('');
+/* 글꼴이 실제로 불러와졌는지 표시 (인터넷이 없으면 '불러오지 못함') */
+document.fonts.ready.then(() => setTimeout(() => document.querySelectorAll('[data-fam]').forEach((el) => {
+  const ok = [...document.fonts].some((f) => f.family.replace(/["']/g, '') === el.dataset.fam && f.status === 'loaded');
+  el.textContent = ok ? '✓ 불러옴' : '✗ 불러오지 못함'; el.className = 'status ' + (ok ? 'ok' : 'no');
+}), 1500));
+</script>
+</body>
+</html>

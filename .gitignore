@@ -1,0 +1,6 @@
+# 다시 만들 수 있는 파일
+node_modules/
+제작자료/소개영상/out/
+shots/
+*.log
+Thumbs.db

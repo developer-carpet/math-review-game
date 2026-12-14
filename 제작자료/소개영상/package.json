@@ -1,0 +1,18 @@
+{
+  "name": "mojum-math-intro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "모둠 수학 복습 게임판 학생용 소개 영상 (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Intro out/소개영상.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "typescript": "5.9.3"
+  }
+}
