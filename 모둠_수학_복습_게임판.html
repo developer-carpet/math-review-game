@@ -426,6 +426,18 @@ b,strong{font-weight:700}
 .bomb.live .b0{animation:shake .25s steps(2) infinite}
 .bomb.boom .b0{display:none}
 .bomb.boom .bm{display:block; animation:popin .25s steps(3)}
+.bomb-topic.sm{font-size:clamp(26px,4.6vmin,52px); text-shadow:3px 3px 0 var(--sh)}
+.bomb-q{display:flex; flex-direction:column; align-items:center; gap:6px; zoom:var(--z,1)}
+.bomb-q .bq{font-family:var(--fd); font-size:clamp(44px,9vmin,110px); line-height:1.25}
+.bomb-q .bq .sq{width:.9em; height:.9em}
+.bomb-q .bq.long{font-size:clamp(32px,6vmin,72px); line-height:1.35}
+.mission .mlast{font-size:clamp(16px,2.2vmin,22px); color:var(--muted); font-weight:600; zoom:var(--z,1)}
+.mission .mlast .sq{width:.9em; height:.9em}
+.bomb-q .ba{font-size:clamp(24px,4vmin,44px); color:var(--u-mul); font-weight:700}
+.bomb-wrap:has(.bomb.live) .bomb,.bomb-wrap:has(.bomb.boom) .bomb{width:clamp(90px,16vmin,180px)}
+.bomb-cnt{font-size:clamp(17px,2.4vmin,24px); color:var(--muted); min-height:1.4em}
+.bomb-cnt b{color:var(--ink); font-family:var(--fd); font-size:1.25em}
+.mission .ms{font-size:clamp(18px,2.8vmin,30px); color:var(--ink-2); zoom:var(--z,1)}
 .shake{animation:shake .12s 5}
 .mission{--bc:var(--no); --bw:5px; background:var(--surface); margin:8px; padding:clamp(14px,2.4vmin,28px) clamp(18px,3vmin,40px); max-width:1000px; display:flex; flex-direction:column; gap:10px}
 .mission .mh{color:var(--no); font-size:clamp(18px,2.6vmin,28px); font-weight:700; display:flex; gap:10px; align-items:center; justify-content:center}
@@ -3449,43 +3461,76 @@ GAMES.push({
 /* 7. 구구단 폭탄 돌리기 */
 GAMES.push({
   id: 'bomb', icon: 'BOMB', title: '폭탄 돌리기', color: 'var(--no)',
-  desc: '공을 돌리며 구구단이나 뛰어 세기를 차례로 말해요. 폭탄이 터질 때 공을 든 친구가 미션!', tags: ['짧은 활동', '곱셈구구', '뛰어 세기'],
-  rules: ['모둠별로 둥글게 앉아 공(또는 지우개)을 준비해요.', '시작하면 공을 옆 친구에게 넘기며 화면의 단이나 수를 차례로 말해요.', '폭탄은 언제 터질지 몰라요! 터질 때 <b>공을 든 친구</b>가 미션을 해요.', '어려운 미션은 모둠 친구들이 함께 도와도 좋아요.'],
-  note: '폭탄은 난이도에 따라 정해진 시간 안에서 무작위로 터져요. "시계 5분씩"은 5분, 10분, 15분…을, "뛰어 세기"는 네 자리 수를 100씩이나 10씩 세는 판이 나와요.',
-  dnote: ['25~45초 사이에 터져요 · 쉬운 미션', '15~35초 사이에 터져요 · 보통 미션', '10~25초 사이에 터져요 · 어려운 미션'],
-  opts: [DIFF, { k: 'topics', label: '나올 단 (여러 개 고를 수 있어요)', multi: true, ch: [['2', '2단'], ['3', '3단'], ['4', '4단'], ['5', '5단'], ['6', '6단'], ['7', '7단'], ['8', '8단'], ['9', '9단'], ['clock', '시계 5분씩'], ['skip', '뛰어 세기']], def: ['2', '3', '4', '5', '6', '7', '8', '9'] }],
+  desc: '공을 돌리며 화면의 문제를 한 명씩 풀어요. 언제 터질지 몰라요! 걸린 친구는 벌칙!', tags: ['짧은 활동', '곱셈구구', '모두 일어서서'],
+  rules: ['모둠별로 일어서서 둥글게 서고, 공(또는 지우개)을 준비해요.', '<b>시작!</b>을 누르면 문제가 하나씩 나와요. 공을 든 친구가 답을 말해요.', '맞히면 선생님이 <b>맞혔어요</b>를 눌러요. 공을 옆 친구에게 넘기면 다음 친구의 문제가 나와요.', '폭탄은 언제 터질지 몰라요! 터질 때 <b>공을 든 친구</b>는 자리에 앉거나 벌칙을 해요.'],
+  note: '터지는 시간은 화면에 나오지 않고 무작위로 정해져요. 쉬움은 곱셈구구를 차례로, 보통과 어려움은 섞어서 내요. 벌칙은 설명 화면에서 고를 수 있어요.',
+  dnote: ['35~60초 사이에 터져요 · 단을 차례로 물어요', '25~50초 사이에 터져요 · 섞어서 물어요', '20~40초 사이에 터져요 · □가 있는 문제도 나와요'],
+  opts: [DIFF, { k: 'topics', label: '나올 단 (여러 개 고를 수 있어요)', multi: true, ch: [['2', '2단'], ['3', '3단'], ['4', '4단'], ['5', '5단'], ['6', '6단'], ['7', '7단'], ['8', '8단'], ['9', '9단'], ['clock', '시계 5분씩'], ['skip', '뛰어 세기']], def: ['2', '3', '4', '5', '6', '7', '8', '9'] },
+    { k: 'pen', label: '터지면', ch: [['mix', '섞어서'], ['sit', '자리에 앉기'], ['task', '벌칙 (단 외우기 등)']], def: 'mix' }],
   start(el, o) {
-    let topic = null, sk = null, state = 'ready', tid = null, mission = null, endAt = 0;
-    const topics = o.topics.length ? o.topics : ['2', '3', '4', '5', '6', '7', '8', '9'];
-    el.innerHTML = `<div class="bomb-wrap"><div class="bomb-topic" id="b-topic"></div><div class="bomb-msg" id="b-msg"></div><div class="bomb" id="b-bomb">${BOMB_SVG}</div>
-      <div class="mission" id="b-mis" hidden></div><div class="btnrow" id="b-btns"></div></div>`;
-    const bomb = $('#b-bomb', el), mis = $('#b-mis', el);
+    let topic = null, sk = null, state = 'ready', tid = null, endAt = 0, q = null, n = 0, got = 0, shown = false, last = null;
+    const lv = dv(o), topics = o.topics.length ? o.topics : ['2', '3', '4', '5', '6', '7', '8', '9'];
+    el.innerHTML = `<div class="bomb-wrap"><div class="bomb-topic" id="b-topic"></div><div class="bomb-msg" id="b-msg"></div><div class="bomb-q" id="b-q" hidden></div>
+      <div class="bomb" id="b-bomb">${BOMB_SVG}</div><div class="mission" id="b-mis" hidden></div><div class="btnrow" id="b-btns"></div><div class="bomb-cnt" id="b-cnt"></div></div>`;
+    const bomb = $('#b-bomb', el), mis = $('#b-mis', el), qEl = $('#b-q', el);
     const stop = () => { clearTimeout(tid); tid = null; };
+    const SQ = '<span class="sq"></span>', dans = topics.filter((t) => /^\d$/.test(t)).map(Number);
+    /* 문제 하나: 쉬움은 차례로, 보통·어려움은 섞어서 (바로 앞 문제와 겹치지 않게) */
+    function make() {
+      const k = lv === 1 ? (n % 9) + 1 : R(1, 9);
+      if (topic === 'clock') { const m = lv === 1 ? (n % 12) + 1 : R(1, 12); return lv === 3 && R(0, 1) ? { q: `${m * 5}분일 때<br>긴바늘은 숫자 몇에 있을까요?`, a: `${m}` } : { q: `긴바늘이 숫자 ${m}에 있으면<br>몇 분일까요?`, a: `${m * 5}분` }; }
+      if (topic === 'skip') { const i = lv === 1 ? n % 9 : R(0, 8), v = sk.start + i * sk.step; return lv === 3 && R(0, 1) && v - sk.step > 0 ? { q: `${v}보다 ${sk.step} 작은 수는?`, a: `${v - sk.step}` } : { q: `${v}보다 ${sk.step} 큰 수는?`, a: `${v + sk.step}` }; }
+      const t = +topic; return lv === 3 && R(0, 2) === 0 ? { q: `${t} × ${SQ} = ${t * k}`, a: `${k}` } : { q: `${t} × ${k} = ${SQ}`, a: `${t * k}` };
+    }
+    function nextQ() { let p; for (let i = 0; i < 9; i++) { p = make(); if (p.q !== last) break; } last = p.q; q = p; n++; shown = false; }
+    /* 벌칙: 자리에 앉기, 단 외우기 등. 벌칙을 고르면 난이도에 맞게 나와요 */
+    function penalty() {
+      const d = dans.length ? pick(dans) : R(2, 5), list = [];
+      const sit = { t: '자리에 앉아요', s: '다음 판부터는 친구들을 응원해 주세요.' };
+      const task = [];
+      if (topic === 'clock') task.push({ t: '5분씩 60분까지 세어요', s: '5분, 10분, 15분 …' });
+      else if (topic === 'skip') task.push({ t: `${sk.start}부터 ${sk.step}씩<br>다섯 번 뛰어 세어요`, s: `${sk.start}, ${sk.start + sk.step}, …` });
+      if (lv === 1) task.push({ t: `모둠 친구들과 함께<br>${d}단을 외워요`, s: `${d} × 1 = ${d}부터` });
+      else task.push({ t: `${d}단을 처음부터<br>끝까지 외워요`, s: `${d} × 1 = ${d}부터 ${d} × 9 = ${d * 9}까지` });
+      if (lv === 3) task.push({ t: `${d}단을 거꾸로 외워요`, s: `${d} × 9 = ${d * 9}부터` });
+      { const c = pick([2, 3, 4, 5].filter((x) => x * 2 <= 20)), e = R(2, Math.min(9, Math.floor(20 / c))); task.push({ t: `${c} × ${e}의 곱만큼<br>손뼉을 쳐요`, s: '친구들이 함께 세어 줘요.' }); }
+      if (o.pen !== 'task') list.push(sit); if (o.pen !== 'sit') list.push(...task); if (o.pen === 'mix') list.push(sit);
+      return pick(list);
+    }
+    function showPen() { const p = penalty(); $('.mq', mis).innerHTML = p.t; $('.ms', mis).innerHTML = p.s; }
     function draw() {
-      $('#b-topic', el).innerHTML = topic === 'clock' ? '5분씩 세기!' : topic === 'skip' ? `${sk.start}부터<br>${sk.step}씩!` : `${topic}단!`;
-      $('#b-msg', el).innerHTML = state === 'boom' ? '' : topic === 'clock' ? '5분, 10분, 15분 … 60분까지 차례로 말해요.' : topic === 'skip' ? `${sk.start}, ${sk.start + sk.step}, ${sk.start + 2 * sk.step} … 차례로 말해요.` : `${topic} × 1 = ${topic}부터 차례로 외워요.`;
+      $('#b-topic', el).innerHTML = topic === 'clock' ? '5분씩 세기!' : topic === 'skip' ? `${sk.start}부터 ${sk.step}씩!` : `${topic}단!`;
+      $('#b-topic', el).classList.toggle('sm', state !== 'ready');
+      $('#b-msg', el).innerHTML = state === 'ready' ? '모두 일어서서 공을 준비해요.<br>시작하면 공을 든 친구에게 문제가 나와요.' : '';
+      $('#b-msg', el).hidden = state !== 'ready';
+      qEl.hidden = state !== 'live'; if (state === 'live') qEl.innerHTML = `<div class="bq${q.q.length > 24 ? ' long' : ''}">${q.q}</div><div class="ba"${shown ? '' : ' hidden'}>정답: ${q.a}</div>`;
       bomb.className = 'bomb' + (state === 'live' ? ' live' : state === 'boom' ? ' boom' : '');
       mis.hidden = state !== 'boom';
       $('#b-btns', el).innerHTML = state === 'ready' ? '<button class="btn solid lg" data-a="start">시작! ▶</button><button class="btn lg" data-a="other">다른 판</button>'
-        : state === 'live' ? '<button class="btn lg" data-a="pause">멈추기 ■</button>' : '<button class="btn lg" data-a="ans">정답 보기</button><button class="btn solid lg" data-a="next">다음 판 ▶</button>';
+        : state === 'live' ? `<button class="btn ok lg" data-a="ok">${shown ? '다음 문제 ▶' : `${O_MARK} 맞혔어요 ▶`}</button>${shown ? '' : '<button class="btn lg" data-a="ans">정답 보기</button>'}<button class="btn ghost lg" data-a="pause">멈추기 ■</button>`
+        : '<button class="btn lg" data-a="pen">벌칙 다시 뽑기</button><button class="btn solid lg" data-a="next">다음 판 ▶</button>';
+      $('#b-cnt', el).innerHTML = state === 'ready' ? '' : `이번 판에 맞힌 문제 <b>${got}</b>개`;
+      refit();
     }
-    function newRound() { stop(); topic = pick(topics); sk = topic === 'skip' ? Gen.skipTopic() : null; state = 'ready'; draw(); }
+    function newRound() { stop(); topic = pick(topics); sk = topic === 'skip' ? Gen.skipTopic() : null; state = 'ready'; n = 0; got = 0; last = null; draw(); }
     function tick() {
       const left = endAt - Date.now();
       if (left <= 0) return boom();
-      sfx.tick(); tid = setTimeout(tick, left > 6000 ? 900 : left > 2500 ? 450 : 200);
+      sfx.tick(); tid = setTimeout(tick, left > 8000 ? 900 : left > 3000 ? 450 : 200);
     }
     function boom() {
-      stop(); state = 'boom'; sfx.boom(); mission = Gen.bombMission(topic, sk, dv(o));
-      mis.innerHTML = `<div class="mh">${spr('BOOM')} 펑! 공을 들고 있는 친구의 미션</div><div class="mq">${mission.q}</div><div class="ma" hidden>${mission.a}</div>`;
-      draw(); document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700);
+      stop(); state = 'boom'; sfx.boom();
+      mis.innerHTML = `<div class="mh">${spr('BOOM')} 펑! 공을 들고 있는 친구</div><div class="mq"></div><div class="ms"></div><div class="mlast">방금 문제: ${q.q.replace(/<br>/g, ' ')} → 정답 ${q.a}</div>`;
+      showPen(); draw(); document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700);
     }
     $('#b-btns', el).addEventListener('click', (e) => {
-      const a = e.target.closest('[data-a]'); if (!a) return;
-      if (a.dataset.a === 'start') { const [lo, hi] = { 1: [25, 45], 2: [15, 35], 3: [10, 25] }[dv(o)]; state = 'live'; endAt = Date.now() + R(lo, hi) * 1000; draw(); tick(); }
-      else if (a.dataset.a === 'pause') { stop(); state = 'ready'; draw(); $('#b-msg', el).innerHTML = '멈췄어요. 다시 시작하면 터지는 시간이 새로 정해져요.'; }
-      else if (a.dataset.a === 'other') newRound();
-      else if (a.dataset.a === 'ans') { $('.ma', mis).hidden = false; sfx.pop(); }
+      const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;
+      if (k === 'start') { const [lo, hi] = { 1: [35, 60], 2: [25, 50], 3: [20, 40] }[lv]; n = 0; nextQ(); state = 'live'; endAt = Date.now() + R(lo, hi) * 1000; draw(); tick(); }
+      else if (k === 'ok') { if (state !== 'live') return; if (!shown) { got++; sfx.ok(); } else sfx.pop(); nextQ(); draw(); }
+      else if (k === 'ans') { if (state !== 'live') return; shown = true; sfx.pop(); draw(); }
+      else if (k === 'pause') { stop(); state = 'ready'; draw(); $('#b-msg', el).innerHTML = '멈췄어요. 다시 시작하면 터지는 시간이 새로 정해져요.'; }
+      else if (k === 'other') newRound();
+      else if (k === 'pen') { showPen(); sfx.pop(); refit(); }
       else newRound();
     });
     newRound();
