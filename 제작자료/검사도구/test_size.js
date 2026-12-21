@@ -1,10 +1,11 @@
-// 문제 글자 크기 검사: node test_size.js <게임판 html>
+// 문제 글자 크기 검사: node test_size.js <게임판 html> [화면 크기, 예: 1280x720,1366x768]
 // 글자 크기 5단계 × 화면 4가지에서 모든 문제 유형을 열고(정답 공개 전·후), 문제가 나오는 게임 5개도 열어 넘침을 찾아요.
 const { launch, sleep } = require('./cdp.js');
+const VW = (process.argv[3] || '1024x768,1280x720,1366x768,1920x1080').split(',').map((x) => x.split('x').map(Number));
 const url = require('url').pathToFileURL(process.argv[2]).href;
 (async () => {
   const c = await launch(); let bad = 0, n = 0;
-  for (const [w, h] of [[1024, 768], [1280, 720], [1366, 768], [1920, 1080]]) {
+  for (const [w, h] of VW) {
     await c.size(w, h); await c.go(url); await sleep(2000);
     for (const fs of [0, 1, 2, 3, 4]) {
       const r = await c.eval(`

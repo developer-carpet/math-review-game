@@ -1,5 +1,5 @@
 // 문제 생성기 독립 검증: node test_gen.js <html 경로>
-const fs = require('fs');
+const fs = require('fs'), { check } = require('./check_types.js');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const code = html.match(/<script id="gen">([\s\S]*?)<\/script>/)[1];
 const Gen = new Function(code + '; return Gen;')();
@@ -88,7 +88,7 @@ for (const unit of ['add', 'time', 'mul']) for (const lv of [1, 2, 3]) for (cons
     case 'm7': if (c.x * c.y !== c.ans || A !== `${c.ans}${c.u}`) bad('m7', p); break;
     case 'm8': { const exp = []; for (let x = 2; x <= 9; x++) for (let y = 2; y <= 9; y++) if (x * y === c.p) exp.push(`${x} × ${y}`); if (A !== exp.join(', ')) bad('m8', p); break; }
     case 'm9': { const x = c.a * c.b, y = c.c * c.d, s = x > y ? '>' : x < y ? '<' : '='; if (A !== `${c.a} × ${c.b} ${s} ${c.c} × ${c.d}`) bad('m9', p); break; }
-    default: bad('unknown type ' + p.type, p);
+    default: { const r = check(p); if (r !== '') bad(r === null ? 'unknown type ' + p.type : p.type + ' ' + r, p); }
   }
 }
 console.log('types:', JSON.stringify(typesSeen));

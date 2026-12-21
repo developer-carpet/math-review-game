@@ -31,7 +31,7 @@ window.__audit = function(tag, opt){
   return { tag, issues: [...new Set(out)], minFont: minF + 'px "' + minT + '"' };
 };`;
 
-const VIEWS = [[1280, 720], [1366, 768], [1920, 1080], [1024, 768]];
+const VIEWS = process.argv[3] ? process.argv[3].split(',').map((x) => x.split('x').map(Number)) : [[1280, 720], [1366, 768], [1920, 1080], [1024, 768]];   // 화면 크기를 골라 나누어 돌릴 수 있어요
 (async () => {
   const b = await launch();
   const all = [];
@@ -70,6 +70,12 @@ const VIEWS = [[1280, 720], [1366, 768], [1920, 1080], [1024, 768]];
     // 카드 정답 공개
     for (let i = 0; i < 6; i++) await run(`${V} cards 정답 ${i}`, `__mojum.startGame('cards'); document.querySelector('[data-a=ans]').click();`, { wait: 250 });
     // 폭탄 미션(강제 폭발)
+    // 땅따먹기: 문제 창(다 함께) → 맞힌 모둠 고르기 → 땅 고르기
+    const LB = `const B = (re) => [...document.querySelectorAll('#qm .btn, #gbody .btn')].find((x) => re.test(x.textContent)).click();`;
+    await run(`${V} land 문제`, LB + `__mojum.startGame('land'); B(/1번 문제/);`);
+    await run(`${V} land 모둠 고르기`, LB + `B(/정답 공개/); B(/모두 맞혔/);`);
+    await run(`${V} land 땅 고르기`, LB + `B(/에 별/); B(/2번 문제/); B(/정답 공개/); B(/모두 맞혔/); B(/에 별/);`);
+    await run(`${V} land 땅 고른 뒤`, `for (let i = 0; i < ${teams}; i++) document.querySelector('#l-board .free').click();`);
     // 순위 팝업
     await run(`${V} 순위 팝업`, `__mojum.startGame('land'); document.querySelector('#l-end').click();`);
     await b.eval(`__mojum.Pop.hide();`);

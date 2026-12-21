@@ -1,5 +1,5 @@
 // 새 단원 문제 생성기 독립 검증: node test_new.js <html 경로>
-const fs = require('fs');
+const fs = require('fs'), { check } = require('./check_types.js');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const Gen = new Function(html.match(/<script id="gen">([\s\S]*?)<\/script>/)[1] + '; return Gen;')();
 let fails = 0, count = 0;
@@ -88,7 +88,7 @@ for (const unit of ['num4', 'len', 'graph', 'rule']) for (const lv of [1, 2, 3])
       case 'l8': { const [a, b] = lens(Q); const s = a > b ? '>' : a < b ? '<' : '='; const parts = Q.split(' ○ '); if (A !== `${parts[0]} ${s} ${parts[1]}`) bad('l8', p); break; }
       case 'l9': { let m;
         if ((m = Q.match(/^학생 (\d+)명/))) { if (A !== `약 ${m[1] - 1} m`) bad('l9 a', p); }
-        else if ((m = Q.match(/(\d+)걸음을/))) { if (A !== `약 ${m[1] / 2} m`) bad('l9 b', p); }
+        else if ((m = Q.match(/(\d+)걸음(?:을|이었)/))) { if (A !== `약 ${m[1] / 2} m`) bad('l9 b', p); }
         else { m = Q.match(/약 (\d+)번/); if (A !== `약 ${m[1]} m`) bad('l9 c', p); } break; }
       case 'g1': { const items = [...V.matchAll(/<span class="c\d">([^<]+)<\/span>/g)].map((m) => m[1]);
         if (/모두 몇 명/.test(Q)) { if (A !== `${items.length}명`) bad('g1 total', p); }
@@ -194,7 +194,7 @@ for (const unit of ['num4', 'len', 'graph', 'rule']) for (const lv of [1, 2, 3])
       case 'r8': { const reds = [...V.matchAll(/<svg class="rot"[\s\S]*?<\/svg>/g)].map((m) => [...m[0].matchAll(/<rect x="(\d+)" y="(\d+)" width="12"[^>]*fill="(#\w+)"/g)].findIndex((r) => r[3] === '#FF4F5E'));
         const d = ((reds[1] - reds[0]) % 4 + 4) % 4; if (d !== 1 && d !== 3) bad('r8 step', p); for (let k = 1; k < reds.length; k++) if (((reds[k] - reds[k - 1]) % 4 + 4) % 4 !== d) bad('r8 seq', p);
         const want = (reds[reds.length - 1] + d) % 4; if (A !== ['위', '오른쪽', '아래', '왼쪽'][want]) bad('r8', p); break; }
-      default: bad('unknown type ' + p.type, p);
+      default: { const r = check(p); if (r !== '') bad(r === null ? 'unknown type ' + p.type : p.type + ' ' + r, p); }
     }
   } catch (e) { bad('exception ' + e.message, p); }
 }

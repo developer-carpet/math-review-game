@@ -318,6 +318,27 @@ const CK = {
     const k = new Set(Q.match(/구슬을 (.+?) …/)[1].split(', ')).size; e.need((k === 2) === /두 색/.test(h) && (k === 3) === /세 색/.test(h), '색의 수');
   },
 };
+/* 시험지 유형(2026-12-21): 힌트가 문제에 맞는 방법을 말하는지 */
+const near = (p) => strip(p.visual).replace(/×/g, '× ');
+Object.assign(CK, {
+  t11(p, Q, h, e) { e.need(/긴바늘/.test(h) && /짧은바늘/.test(h), '두 바늘'); },
+  t12(p, Q, h, e) { const [H] = clockOf(p.visual)[0]; e.need(T_(h)[0][0] === (H === 12 ? 1 : H + 1), '다음 시'); },
+  t13(p, Q, h, e) { const m = Q.match(/토요일 (오전|오후) (\d+)시/); e.need(h.split(`${m[1]} ${m[2]}시`).length === 3 && !/24/.test(h), '하루'); },
+  t14(p, Q, h, e) { e.need(new RegExp(`날짜에 ${Q.match(/(\d+)일 후/)[1]}[을를] 더해요`).test(h) && /today/.test(p.visual), '며칠 후'); },
+  m10(p, Q, h, e) { const a = Q.match(/^(\d)단/)[1]; e.need(h.startsWith(a + '단') && h.includes(`${a}씩`), '단'); },
+  m11(p, Q, h, e) { e.need(new RegExp(`같은 수 ${Q[0]}[을를] 몇 번`).test(h), '몇 번'); },
+  m12(p, Q, h, e) { const t = near(p), n = N(t); if (/차례로/.test(Q)) return e.need(/앞 상자부터/.test(h), '차례'); e.need(t.startsWith('□') === /거꾸로/.test(h) && N(h).includes(t.startsWith('□') ? n[0] : n[1]), '방향'); },
+  m13(p, Q, h, e) { const n = N(near(p)); e.need(N(h)[0] === n[0] && N(h)[1] === n[1], '조건'); },
+  ml(p, Q, h, e) { e.need(N(h).every((x) => x === +p.visual.match(/<tr><th>(\d)/)[1]) && /곱해요/.test(h), '단'); },
+  nw(p, Q, h, e) { e.need(/십 모형은 10개/.test(Q) === /백 모형 1개/.test(h), '바꾸기'); },
+  n10(p, Q, h, e) { e.need(/한 자리씩/.test(h), '자리'); }, n11(p, Q, h, e) { e.need(/수로 써/.test(h), '수로 쓰기'); }, n14(p, Q, h, e) { e.need(/수로 바꾸어/.test(h), '수로 바꾸기'); },
+  n12(p, Q, h, e) { const m = Q.match(/부터 (\d+)씩 (거꾸로)?/); e.need(N(h)[0] === +m[1] && h.includes(PLN[4 - m[1].length] + '의 자리') && /작아져요/.test(h) === !!m[2], '자리와 방향'); },
+  n13(p, Q, h, e) { const n = N(Q); e.need(N(h)[0] === n[0] && N(h)[1] === n[1], '두 수'); },
+  l10(p, Q, h, e) { e.need(/작을까요/.test(Q) === /빼요/.test(h) && /100 cm/.test(h), '1 m'); }, l11(p, Q, h, e) { e.need(/빼요/.test(h), '빼기'); },
+  l12(p, Q, h, e) { e.need(/길이가 3 m/.test(Q) === /양팔/.test(h) && !/양팔/.test(h) === /cm로 바꾸어/.test(h), '방법'); }, l13(p, Q, h, e) { e.need(/합을/.test(Q) === /더해요/.test(h) && /차를/.test(Q) === /빼요/.test(h), '합과 차'); },
+  g7(p, Q, h, e) { e.need(/이름을 모두/.test(Q) === /바로 위의 이름/.test(h) && h.includes(Q.match(/^(\S+?)(을|를|가) /)[1]), '찾는 곳'); }, g8(p, Q, h, e) { e.need(/합계/.test(h) && /표시하며/.test(h), '합계'); }, g9(p, Q, h, e) { e.need(/세로 칸/.test(Q) === /가장 많이/.test(h), '묻는 것'); },
+  r11(p, Q, h, e) { e.need(/↓/.test(Q) === /바로 아래 칸/.test(h) && (/↓/.test(Q) || /덧셈표/.test(Q) === /더해요/.test(h)), '묻는 것'); }, r12(p, Q, h, e) { e.need(/같은 숫자/.test(h), '같은 숫자'); },
+});
 const USE = { a1: 'add2', a2: 'add2', a3: 'add2', a4: 'add2', a6: 'add2', a7: 'add2', as1: 'as', as2: 'as', as3: 'as', a5: 'blank', a9: 'blank', ac1: 'ac', ac2: 'ac', ac3: 'ac', m1: 'dan', m5: 'dan', m7: 'mulS', ms1: 'mulS', l6: 'l5', t9: 'noon', r4: 'blocks', r10: 'blocks' };
 
 const samples = {};
