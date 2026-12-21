@@ -8,7 +8,7 @@ const url = require('url').pathToFileURL(process.argv[2]).href;
   for (const [w, h] of VW) {
     await c.size(w, h); await c.go(url); await sleep(1000); await c.eval('localStorage.clear()'); await c.go(url); await sleep(1800);
     for (const ts of [0, 1, 2, 3, 4]) { const px = {};
-      for (const nT of [2, 4, 6]) for (const g of ['keys', 'land', 'chain', 'tower', 'human', 'race', 'cards']) {
+      for (const nT of [2, 4, 6]) for (const g of ['keys', 'land', 'chain', 'tower', 'human', 'race', 'bomb', 'cards']) {
         await c.eval(`__mojum.home(); __mojum.set('ts', ${ts}); __mojum.set('teams', ${nT}); __mojum.openGame('${g}'); __mojum.startGame('${g}');`); await sleep(60);
         const r = await c.eval(`const o = [], W = innerWidth, g = document.querySelector('#gbody');
           const sp = (s) => document.querySelectorAll(s).forEach((e) => { if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) o.push(s + ' +' + (e.scrollHeight - e.clientHeight) + ',' + (e.scrollWidth - e.clientWidth)); });

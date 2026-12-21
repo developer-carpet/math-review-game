@@ -41,14 +41,17 @@ const CLICK = (re, sel = '.btn') => `{ const b = [...document.querySelectorAll('
   await c.eval(`document.querySelector('[data-a=next]').click()`); await sleep(400); await shot('09_tower');
   // 5. 몸 시계
   await c.eval(`__mojum.openGame('human'); __mojum.startGame('human')`); await sleep(300); await c.eval(`document.querySelector('[data-a=show]').click()`); await sleep(300); await shot('10_human');
-  // 6. 말판: 몇 차례 진행
-  await c.eval(`__mojum.openGame('race'); __mojum.opt('race','len','24'); __mojum.startGame('race')`); await sleep(500);
-  const turn = `const sl = (ms) => new Promise((r) => setTimeout(r, ms)); const go = document.querySelector('#rc-go'); if (go.disabled) return 'busy'; if (/문제/.test(go.textContent)) { go.click(); await sl(200); ${CLICK('/맞았어요/', '#qm .btn')} await sl(120); ${CLICK('/계속하기/', '#qm .btn')} await sl(200); } document.querySelector('#rc-go').click(); return 'ok';`;
-  for (let k = 0; k < 5; k++) { await c.eval(turn); await sleep(7000); }
-  await c.eval(turn); await c.eval('for (let i = 0; i < 100 && document.querySelector("#rc-ban").hidden; i++) await new Promise((r) => setTimeout(r, 50));'); await sleep(450); await shot('11b_race_banner'); await sleep(6000); await shot('11_race');
-  // 7. 폭탄 (터진 화면)
-  await c.eval(`__mojum.openGame('bomb'); __mojum.startGame('bomb')`); await sleep(300);
-  await c.eval(`document.querySelector('[data-a=start]').click()`); await sleep(500); await shot('12_bomb');
+  // 6. 말판: 두 바퀴 진행하며 함정이나 사다리 알림, 움직인 뒤를 찍어요
+  await c.eval(`__mojum.openGame('race'); __mojum.opt('race','map','forest'); __mojum.startGame('race')`); await sleep(500); let b1 = 0;
+  for (let i = 0; i < 1500; i++) { const s = await c.eval(`const p = __mojum.peek(), b = document.querySelector('#rc-ban'); return { st: p.stage, r: p.round, ban: b.hidden ? '' : b.textContent, bad: /bad/.test(b.className), qm: !document.querySelector('#qm').hidden, go: !document.querySelector('#rc-go').disabled, over: p.over };`);
+    if (s.bad && s.ban && !b1) { await sleep(450); if (await c.eval(`return !document.querySelector('#rc-ban').hidden`)) { await shot('11b_race_banner'); b1 = 1; } }
+    if ((b1 && s.r >= 2 && s.st === 'roll') || s.over) break;
+    if (s.qm) { await c.eval(`${CLICK('/정답 공개/', '#qm .btn')} document.querySelectorAll('#qm .pickt').forEach((b, i) => { if (i !== ${s.r} % 4) b.click(); }); ${CLICK('/2칸 더/', '#qm .btn')}`); } else if (s.go) await c.eval(`document.querySelector('#rc-go').click()`); await sleep(60); }
+  if (!b1) console.log('함정 알림을 못 찍음'); await shot('11_race');
+  // 7. 폭탄: 시간 정하기, 문제
+  await c.eval(`__mojum.openGame('bomb'); document.querySelector('.optb').click()`); await sleep(400); await shot('12b_bomb_time'); await c.eval(`__mojum.Pop.hide(); __mojum.set('bombT', [9, 9]); __mojum.startGame('bomb')`); await sleep(300);
+  await c.eval(`document.querySelector('[data-a=start]').click(); for (let i = 0; i < 25 && !document.querySelector('.bv'); i++) { document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 310)); }`); await sleep(150); await shot('12_bomb');
+  await c.eval(`__mojum.set('bombT', [15, 40])`);
   // 8. 숫자 카드
   await c.eval(`__mojum.openGame('cards'); __mojum.startGame('cards')`); await sleep(900); await shot('13_cards');
   await c.eval(`__mojum.home()`); await sleep(300);
@@ -69,7 +72,7 @@ const CLICK = (re, sel = '.btn') => `{ const b = [...document.querySelectorAll('
   await PX('#av-mini'); await sleep(900); await shot('15_map'); await PX('#av-overlay [data-av=close]');
   await c.eval(`localStorage.setItem('mojum-adventure-v1', JSON.stringify({ days: [7, 3, 7, 7, 5, 7, 7, 7], now: 0, prize: '자유 놀이 시간' }))`); await c.go(url); await sleep(1800); await PX('#av-mini'); await sleep(500); await PX('#av-overlay [data-av=party]'); await sleep(2600); await shot('16_chest');
   await c.eval(`localStorage.removeItem('mojum-adventure-v1')`); await c.go(url); await sleep(1800); await c.eval(`__mojum.startGame('race')`);
-  const q = (t, lv, gold) => c.eval(`for (let i = 0; i < 4000; i++) { const p = Gen.make('add', ${lv}); if (p.type === '${t}') { __mojum.QM.open(p, { team: 1, steal: true, bonus: '주사위 수의 2배만큼 가요', gold: ${gold} }); return true; } } return false;`);
+  const q = (t, lv, gold) => c.eval(`for (let i = 0; i < 4000; i++) { const p = Gen.make('add', ${lv}); if (p.type === '${t}') { __mojum.QM.open(p, { team: 1, steal: true, bonus: '4칸 더 가기', gold: ${gold} }); return true; } } return false;`);
   await q('a7', 2, false); await PX('.qfun .who'); await sleep(1300); await PX('[data-cc=hint]'); await sleep(250); await card('18_fun'); await c.eval('__mojum.QM.hide()');
   await q('as2', 2, true); await sleep(250); await card('19_gold'); await c.eval('__mojum.QM.hide(); localStorage.clear();');
   console.log('JS 오류:', JSON.stringify(c.errors)); c.close(); process.exit(0);

@@ -246,15 +246,6 @@ for (const k of ['max4', 'min4', 'near4']) for (let i = 0; i < 2000; i++) { cons
   if (k === 'min4' && (vals.length !== 1 || vals[0] !== Math.min(...all))) bad('min4', r);
   if (k === 'near4') { const dist = Math.min(...all.map((v) => Math.abs(v - r.target))); const want = [...new Set(all.filter((v) => Math.abs(v - r.target) === dist))].sort((x, y) => x - y); if (vals.join() !== want.join()) bad('near4', r); }
 }
-/* 폭탄: 뛰어 세기 */
-for (let i = 0; i < 3000; i++) { const sk = Gen.skipTopic(), m = Gen.bombMission('skip', sk), q = strip(m.q), a = strip(m.a); count++; let mm;
-  if (sk.start < 1000 || sk.start + 30 * sk.step > 9999) bad('skip topic range', sk);
-  if ((mm = q.match(/^(\d+)보다 (\d+) 큰 수와 (\d+) 작은/))) { if (a !== `${+mm[1] + +mm[2]}, ${mm[1] - mm[3]}`) bad('skip pm', m); }
-  else if ((mm = q.match(/^(\d+)(을|를) 읽어/))) { if (a !== myRead(+mm[1])) bad('skip read', m); }
-  else if ((mm = q.match(/^1000이 (\d)개, 100이 (\d)개, 10이 (\d)개/))) { if (+a !== mm[1] * 1000 + mm[2] * 100 + mm[3] * 10) bad('skip make', m); }
-  else if ((mm = q.match(/^(\d+)부터 100씩 거꾸로 5번/))) { if (a !== [1, 2, 3, 4, 5].map((k) => mm[1] - 100 * k).join(', ')) bad('skip back', m); }
-  else bad('skip form ' + q, m);
-}
 /* 조사 */
 [[1000, '을'], [5702, '를'], [2050, '을'], [9444, '를'], [1853, '을']].forEach(([n, j]) => { if (Gen.eul(n) !== n + j) bad('josa ' + n); });
 [['사과', false], ['귤', true], ['수영', true], ['봄', true], ['강아지', false]].forEach(([s, b]) => { if (Gen.hb(s) !== b) bad('hb ' + s); });

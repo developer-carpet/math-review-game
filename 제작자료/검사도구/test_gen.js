@@ -155,20 +155,6 @@ for (const k of ['maxSum', 'minSum', 'maxDiff', 'minDiff', 'near', 'exact', 'mul
   if (r.kind === 'mulMax' || r.kind === 'mulMin') { const ps = []; for (const a of d) for (const b of d) if (a !== b) ps.push(a * b); const t = r.kind === 'mulMax' ? Math.max(...ps) : Math.min(...ps); if (vals.some((v) => v !== t)) bad('mul cards', r); }
 }
 
-// 폭탄 미션
-for (const t of ['2', '3', '4', '5', '6', '7', '8', '9', 'clock']) for (const blv of [1, 2, 3]) for (let i = 0; i < 300; i++) { const m = Gen.bombMission(t, null, blv); count++;
-  const q = strip(m.q), a = strip(m.a);
-  if (/undefined|NaN/.test(q + a)) bad('bomb text', m);
-  let mm;
-  if ((mm = q.match(/^(\d) × (\d) = $/))) { if (+a !== mm[1] * mm[2]) bad('bomb mul', m); }
-  else if ((mm = q.match(/^(\d) ×  = (\d+)$/))) { if (+mm[1] * +a !== +mm[2]) bad('bomb div', m); }
-  else if ((mm = q.match(/^(\d) × (\d)의 곱보다(\d)만큼/))) { if (parseInt(a) !== mm[1] * mm[2] + +mm[3]) bad('bomb plus', m); }
-  else if ((mm = q.match(/^(\d)단을 거꾸로/))) { const n = +mm[1]; if (a !== [9, 8, 7, 6, 5, 4, 3, 2, 1].map((k) => n * k).join(', ')) bad('bomb rev', m); }
-  else if ((mm = q.match(/^긴바늘이 숫자 (\d+)에/))) { if (a !== `${mm[1] * 5}분`) bad('bomb clock', m); }
-  else if ((mm = q.match(/^(\d+)시 (\d+)분은 (\d+)시 몇 분 전/))) { if (a !== `${60 - mm[2]}분 전` || +mm[3] !== +mm[1] + 1) bad('bomb before', m); }
-  else if ((mm = q.match(/^1시간 (\d+)분은/))) { if (a !== `${60 + +mm[1]}분`) bad('bomb hm', m); }
-}
-
 // 조사 확인
 const J = [[2, '를'], [3, '을'], [4, '를'], [5, '를'], [6, '을'], [7, '을'], [8, '을'], [9, '를'], [10, '을'], [12, '를'], [24, '를'], [36, '을'], [100, '을'], [1, '을']];
 J.forEach(([n, j]) => { if (Gen.eul(n) !== n + j) bad('josa ' + n); });

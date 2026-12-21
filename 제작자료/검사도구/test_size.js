@@ -24,8 +24,8 @@ const url = require('url').pathToFileURL(process.argv[2]).href;
       for (const g of ['chain', 'tower', 'human', 'bomb', 'cards']) for (const d of ['1', '3']) for (let i = 0; i < 4; i++) {
         await c.eval(`__mojum.home(); __mojum.openGame('${g}'); __mojum.opt('${g}', 'diff', '${d}'); __mojum.startGame('${g}');`); await sleep(40);
         for (const st of ['처음', '정답']) {
-          if (st === '정답') { if (g === 'bomb') continue; await c.eval(`const b = [...document.querySelectorAll('#gbody .btn')].find((x) => /정답/.test(x.textContent)); if (b) b.click();`); await sleep(40); }
-          const q = await c.eval(`const l = []; for (const s of ['#gbody', '.river', '.tw-q', '.hc']) { const e = document.querySelector(s); if (e && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) l.push(s + ' +' + (e.scrollHeight - e.clientHeight) + ',' + (e.scrollWidth - e.clientWidth)); } return l;`);
+          if (st === '정답') { if (g === 'bomb') await c.eval(`__mojum.set('bombT', [170, 180]); document.querySelector('[data-a=start]').click();`); await c.eval(`const b = [...document.querySelectorAll('#gbody .btn')].find((x) => /정답/.test(x.textContent)); if (b) b.click();`); await sleep(40); }
+          const q = await c.eval(`const l = []; for (const s of ['#gbody', '.river', '.tw-q', '.hc', '.bomb-q', '.bomb-wrap']) { const e = document.querySelector(s); if (e && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) l.push(s + ' +' + (e.scrollHeight - e.clientHeight) + ',' + (e.scrollWidth - e.clientWidth)); } return l;`);
           n++; if (q.length) { bad++; console.log('  ✗', w, '크기' + (fs + 1), g, '난이도' + d, st, q.join(' ')); }
         }
       }

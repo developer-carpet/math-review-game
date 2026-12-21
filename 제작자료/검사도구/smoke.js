@@ -15,14 +15,9 @@ const dir = process.argv[3] || 'shots';
     await c.eval(`__mojum.openGame('${g}'); __mojum.opt('${g}','diff','${d}'); __mojum.startGame('${g}')`); await sleep(350); started++;
     if (d === '2') await c.shot(`${dir}/g_${g}.png`);
   }
-  // 말판: 문제 맞히기 → 주사위 → 이동을 여러 차례
-  await c.eval(`__mojum.openGame('race'); __mojum.opt('race','len','18'); __mojum.startGame('race')`); await sleep(400);
-  for (let i = 0; i < 8; i++) {
-    await c.eval(`const sl=(ms)=>new Promise(r=>setTimeout(r,ms)); const go=document.querySelector('#rc-go'); if (go.disabled || !/문제/.test(go.textContent)) return;
-      go.click(); await sl(150); const ok=[...document.querySelectorAll('#qm .btn')].find(b=>/맞았어요/.test(b.textContent)); if (ok) ok.click(); await sl(100);
-      const nx=[...document.querySelectorAll('#qm .btn')].find(b=>/계속하기/.test(b.textContent)); if (nx) nx.click(); await sl(150); document.querySelector('#rc-go').click();`);
-    await sleep(6500);
-  }
+  // 말판: 주사위 → 이동 → 다 함께 문제 → 2칸 더, 두 바퀴
+  await c.eval(`__mojum.openGame('race'); __mojum.startGame('race'); const sl = (ms) => new Promise((r) => setTimeout(r, ms)), Q = (s) => document.querySelector(s), B = (re) => { const b = [...document.querySelectorAll('#qm .btn')].find((x) => re.test(x.textContent)); if (b) b.click(); };
+    for (let i = 0; i < 1000 && __mojum.peek().round < 2 && !__mojum.peek().over; i++) { if (!Q('#qm').hidden) { B(/정답 공개/); await sl(100); B(/모두 맞혔/); B(/2칸 더/); } else if (!Q('#rc-go').disabled) Q('#rc-go').click(); await sl(100); }`); await c.shot(`${dir}/race_play.png`);
   // 문제 창: 단원 × 난이도 × 형태
   const opened = await c.eval(`let n = 0; const F = Object.keys(Gen.FORMS);
     for (const u of Object.keys(Gen.UNITS)) for (const lv of [1,2,3]) for (const f of [null, ...F.map(x=>[x])]) for (let i=0;i<3;i++) {
