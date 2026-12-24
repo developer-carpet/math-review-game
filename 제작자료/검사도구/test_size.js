@@ -29,6 +29,14 @@ const url = require('url').pathToFileURL(process.argv[2]).href;
           n++; if (q.length) { bad++; console.log('  ✗', w, '크기' + (fs + 1), g, '난이도' + d, st, q.join(' ')); }
         }
       }
+      /* 폭탄 특별 문제 카드와 지목 화면 (시계 그림이 있는 문제가 가장 높아요) */
+      for (const d of ['1', '3']) for (const [kinds, cards] of [[['clock'], ['gold', 'jump', 'rev', 'shield']], [null, ['gold', 'jump', 'rev', 'shield']], [['clock'], ['aim']]]) {
+        const q = await c.eval(`__mojum.home(); __mojum.set('bombT', [170, 180]); __mojum.openGame('bomb'); __mojum.opt('bomb', 'diff', '${d}'); ${kinds ? `__mojum.opt('bomb', 'kinds', ${JSON.stringify(kinds)});` : ''} __mojum.opt('bomb', 'sp', '1'); __mojum.opt('bomb', 'cards', ${JSON.stringify(cards)}); __mojum.startGame('bomb'); document.querySelector('[data-a=start]').click();
+          for (let i = 0; i < 60 && !__mojum.peek().sp; i++) { document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 310)); }
+          if (__mojum.peek().sp === 'aim') document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 60));
+          const l = [__mojum.peek().sp || (__mojum.peek().aiming ? '지목' : '안 나옴')]; for (const s of ['#gbody', '.bomb-q', '.bomb-wrap']) { const e = document.querySelector(s); if (e && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) l.push(s + ' +' + (e.scrollHeight - e.clientHeight) + ',' + (e.scrollWidth - e.clientWidth)); }
+          const r = document.querySelector('#b-btns').getBoundingClientRect(); if (r.bottom > innerHeight) l.push('단추 화면 밖'); return l;`);
+        n++; if (q.length > 1 || q[0] === '안 나옴') { bad++; console.log('  ✗', w, '크기' + (fs + 1), 'bomb 특별', '난이도' + d, q.join(' ')); } }
     }
   }
   console.log(`checked ${n} screens, failures: ${bad}`, 'JS 오류:', JSON.stringify(c.errors)); c.close(); process.exit(0);

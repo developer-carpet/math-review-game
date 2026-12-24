@@ -14,7 +14,7 @@ window.__audit = function(tag, opt){
   const se = document.scrollingElement;
   if (se.scrollWidth > W + 1) out.push('가로 스크롤 ' + se.scrollWidth + '>' + W);
   if (!opt.allowV && se.scrollHeight > H + 1) out.push('세로 스크롤 ' + se.scrollHeight + '>' + H);
-  const boxSel = '.rc-turn,.rc-steps span,.rc-banner,.ftag,.dnote,.cell,.sqr,.stone,.ncard,.chip,.btn,.trow,.sc,.utag,.pill,.gcard,.qm-card,.pop-card,.tw-q,.mission,.shore,.order div,.die,.rank li,.legend span,.intro,.hc-say,.bomb-topic,.nc-mis,.kslot,.tk,.badge,.top,.gname';
+  const boxSel = '.bomb-fx,.b-sptag,.b-sh,.b-aimb .btn,.rc-turn,.rc-steps span,.rc-banner,.ftag,.dnote,.cell,.sqr,.stone,.ncard,.chip,.btn,.trow,.sc,.utag,.pill,.gcard,.qm-card,.pop-card,.tw-q,.mission,.shore,.order div,.die,.rank li,.legend span,.intro,.hc-say,.bomb-topic,.nc-mis,.kslot,.tk,.badge,.top,.gname';
   document.querySelectorAll(boxSel).forEach((el) => { if (!vis(el)) return;
     if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) out.push('내용 넘침 ' + name(el) + ' ' + el.scrollWidth + 'x' + el.scrollHeight + ' > ' + el.clientWidth + 'x' + el.clientHeight);
     const r = el.getBoundingClientRect();
@@ -66,6 +66,11 @@ const VIEWS = process.argv[3] ? process.argv[3].split(',').map((x) => x.split('x
     await run(`${V} race 맞힌 모둠`, RW + `B(/정답 공개/); B(/모두 맞혔/);`, { wait: 200 });
     await run(`${V} race 정답 알림`, RW + `B(/2칸 더/); await sl(500);`, { wait: 50 });
     await run(`${V} race 움직인 뒤`, RW + `await wait(() => st() === 'roll');`, { wait: 300 });
+    // 폭탄 특별 문제: 카드, 맞힌 뒤 알림, 지목
+    const BW = `const sl = (ms) => new Promise((r) => setTimeout(r, ms)), P = () => __mojum.peek(), OK = () => (P().aiming ? document.querySelector('[data-aim]') : document.querySelector('[data-a=ok]')).click();`;
+    await run(`${V} bomb 특별 문제`, BW + `__mojum.set('bombT', [170, 180]); __mojum.openGame('bomb'); __mojum.opt('bomb', 'sp', '1'); __mojum.opt('bomb', 'cards', ['gold', 'jump', 'rev', 'shield', 'aim']); __mojum.startGame('bomb'); document.querySelector('[data-a=start]').click(); for (let i = 0; i < 80 && !(P().sp && P().sp !== 'aim'); i++) { OK(); await sl(310); }`, { wait: 400 });
+    await run(`${V} bomb 효과 알림`, BW + `OK(); await sl(350);`, { wait: 50 });
+    await run(`${V} bomb 지목`, BW + `await sl(310); for (let i = 0; i < 120 && P().cards.includes('aim') && P().sp !== 'aim'; i++) { OK(); await sl(310); } document.querySelector('[data-a=ok]').click();`, { wait: 300 });
     // 폭탄: 문제가 나온 화면, 정답, 멈춤, 터진 화면
     await run(`${V} bomb 문제`, `__mojum.set('bombT', [6, 6]); __mojum.openGame('bomb'); __mojum.startGame('bomb'); document.querySelector('[data-a=start]').click(); for (let i = 0; i < 8 && !/svg/.test(document.querySelector('.bq').parentNode.innerHTML); i++) { document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 310)); }`, { wait: 100 });
     await run(`${V} bomb 정답`, `document.querySelector('[data-a=ans]').click();`, { wait: 100 });

@@ -48,9 +48,9 @@ const CLICK = (re, sel = '.btn') => `{ const b = [...document.querySelectorAll('
     if ((b1 && s.r >= 2 && s.st === 'roll') || s.over) break;
     if (s.qm) { await c.eval(`${CLICK('/정답 공개/', '#qm .btn')} document.querySelectorAll('#qm .pickt').forEach((b, i) => { if (i !== ${s.r} % 4) b.click(); }); ${CLICK('/2칸 더/', '#qm .btn')}`); } else if (s.go) await c.eval(`document.querySelector('#rc-go').click()`); await sleep(60); }
   if (!b1) console.log('함정 알림을 못 찍음'); await shot('11_race');
-  // 7. 폭탄: 시간 정하기, 문제
-  await c.eval(`__mojum.openGame('bomb'); document.querySelector('.optb').click()`); await sleep(400); await shot('12b_bomb_time'); await c.eval(`__mojum.Pop.hide(); __mojum.set('bombT', [9, 9]); __mojum.startGame('bomb')`); await sleep(300);
-  await c.eval(`document.querySelector('[data-a=start]').click(); for (let i = 0; i < 25 && !document.querySelector('.bv'); i++) { document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 310)); }`); await sleep(150); await shot('12_bomb');
+  // 7. 폭탄: 특별 문제 카드 고르기, 황금 문제
+  await c.eval(`__mojum.openGame('bomb'); document.querySelectorAll('.optb')[1].click()`); await sleep(400); await shot('12b_bomb_cards'); await c.eval(`__mojum.Pop.hide(); __mojum.set('bombT', [170, 180]); __mojum.startGame('bomb')`); await sleep(300);
+  await c.eval(`document.querySelector('[data-a=start]').click(); for (let i = 0; i < 150 && __mojum.peek().sp !== 'gold'; i++) { document.querySelector('[data-a=ok]').click(); await new Promise((r) => setTimeout(r, 310)); }`); await sleep(150); await shot('12_bomb');
   await c.eval(`__mojum.set('bombT', [15, 40])`);
   // 8. 숫자 카드
   await c.eval(`__mojum.openGame('cards'); __mojum.startGame('cards')`); await sleep(900); await shot('13_cards');

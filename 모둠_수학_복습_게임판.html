@@ -439,7 +439,7 @@ html[data-theme="arcade"] .rc-board[data-map="sea"]{--grass1:#12557E; --grass2:#
 .order .rc-pc .spr{--sw:1.5em}
 
 /* 7. 폭탄 */
-.bomb-wrap{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px,1.6vmin,18px); text-align:center}
+.bomb-wrap{position:relative; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px,1.6vmin,18px); text-align:center}
 .bomb-top{display:flex; align-items:center; justify-content:center; gap:18px; max-width:100%} .bomb-top .pill{font-size:clamp(17px,2.4vmin,24px); white-space:nowrap}
 #b-turn{font-size:calc(clamp(26px,4.6vmin,48px)*(1 + (var(--tz,1) - 1)*.6))}
 .bomb-mid{display:flex; align-items:center; justify-content:center; gap:clamp(16px,3vw,48px); width:100%}
@@ -458,6 +458,16 @@ html[data-theme="arcade"] .rc-board[data-map="sea"]{--grass1:#12557E; --grass2:#
 .bomb-q .bv .clock{display:block; width:clamp(170px,31vmin,380px)}
 .bomb.live + .bomb-q{min-height:clamp(110px,20vmin,240px); justify-content:center}
 .bomb-cnt .bp{margin-left:1em}
+.b-x2{color:var(--no); margin-left:.4em} .b-dir{color:var(--pri)} .b-sh{display:flex; align-items:center; gap:6px; font-size:calc(clamp(16px,2.2vmin,22px)*(1 + (var(--tz,1) - 1)*.6)); font-weight:700; color:var(--ink-2)} .b-sh .spr{--sw:1.3em} .b-sh[hidden],.bomb-fx[hidden]{display:none}
+.b-sptag{display:inline-flex; align-items:center; gap:8px; padding:3px 14px; font-size:clamp(20px,3.2vmin,34px); font-weight:700; color:#1B1B2F; background:var(--spc,#FFD23C); box-shadow:0 0 0 3px #1B1B2F, 4px 4px 0 3px rgba(0,0,0,.25); margin-bottom:6px; animation:popin .3s steps(3)} .b-sptag .spr{--sw:1.3em} .b-sptag small{font-size:.62em; font-weight:700; margin-left:4px}
+.bomb-q[data-sp]:not([data-sp=""]){padding:8px 14px; box-shadow:0 0 0 4px var(--spc); background:color-mix(in srgb,var(--spc) 12%,transparent)}
+.bomb-q[data-sp="gold"]{--spc:#FFC21A} .bomb-q[data-sp="jump"]{--spc:#4CDB6E} .bomb-q[data-sp="rev"]{--spc:#B08CFF} .bomb-q[data-sp="shield"]{--spc:#46B8FF} .b-aim{--spc:#FF6E7A}
+.b-aim{display:flex; flex-direction:column; align-items:center; gap:10px} .b-aimb{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:760px} .b-aimb .btn{color:var(--t); box-shadow:0 0 0 4px var(--t)}
+.bomb-fx{position:absolute; left:50%; bottom:0; transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:12px; padding:8px 22px; background:var(--surface); box-shadow:0 0 0 4px var(--hi), 6px 6px 0 4px rgba(0,0,0,.3); font-size:clamp(22px,3.6vmin,40px); font-weight:700; white-space:nowrap; pointer-events:none} .bomb-fx .spr{--sw:1.4em} .bomb-fx.in{animation:fxin 1.6s steps(8) both}
+@keyframes fxin{0%{opacity:0; transform:translate(-50%,20px)} 15%,80%{opacity:1; transform:translate(-50%,0)} 100%{opacity:0; transform:translate(-50%,-14px)}}
+.mission .mh.used{color:var(--pri)}
+.bc-list{display:flex; flex-direction:column; gap:8px; text-align:left} .bc-row{display:flex; align-items:center; gap:10px; width:100%; justify-content:flex-start; font-size:1.05em; padding:8px 12px} .bc-row .spr{--sw:1.5em; flex:none} .bc-row b{min-width:3.4em} .bc-row span{font-weight:600} .bc-row small{opacity:.75}
+.bc-row[aria-pressed="false"]{opacity:.55} .bc-say{margin:0 0 10px; color:var(--ink-2)} .bc-say + .bc-list{margin-top:4px} .bc-list + .bc-say{margin:10px 0 0}
 .mfix{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px; font-size:clamp(16px,2vmin,20px); color:var(--muted)} .mfix .btn{color:var(--t)} .mfix .btn[aria-pressed="true"]{background:var(--t); color:var(--surface)}
 .bt-pre{justify-content:center; margin-bottom:8px} .bt-row{display:flex; align-items:center; justify-content:center; gap:8px; font-weight:700; color:var(--ink)} .bt-row span{min-width:6em; text-align:right}
 .bt-row input{width:4.2em; font:700 1.4em var(--fd); text-align:center; color:var(--ink); background:var(--surface-2); border:3px solid var(--line-2); padding:4px 0} .bt-say{margin:10px 0 0}
@@ -888,6 +898,7 @@ const Gen = (() => {
   SPR.HOLE = ['...KKKKKK...', '.KKnnnnnnKK.', 'KnnKKKKKKnnK', 'KnKKKKKKKKnK', 'KnnKKKKKKnnK', '.KKnnnnnnKK.', '...KKKKKK...'];
   SPR.QBOX = ['KKKKKKKKKKKK', 'KYYYYYYYYYYK', 'KYyKKKKKKyYK', 'KYYKYYYYKYYK', 'KYYYYYYYKYYK', 'KYYYYYKKKYYK', 'KYYYYYKYYYYK', 'KYYYYYYYYYYK', 'KYYYYYKYYYYK', 'KYyYYYYYYyYK', 'KyyyyyyyyyyK', 'KKKKKKKKKKKK'];
   SPR.ROCKET = ['.....K.....', '....KRK....', '...KRRRK...', '...KWWWK...', '..KWWWWWK..', '..KWBBBWK..', '..KWBCBWK..', '..KWWWWWK..', '.KRWWWWWRK.', 'KRRKWWWKRRK', 'KRK.KKK.KRK', '.K..OYO..K.', '....OYO....', '.....Y.....'];
+  SPR.AIM = ['...KKKKK...', '..KRRRRRK..', '.KRWWWWWRK.', 'KRWRRRRRWRK', 'KRWRWWWRWRK', 'KRWRWRWRWRK', 'KRWRWWWRWRK', 'KRWRRRRRWRK', '.KRWWWWWRK.', '..KRRRRRK..', '...KKKKK...'];
   SPR.SHIELD = ['.KKKK.KKKK.', 'KBBBBKCCCCK', 'KBYBBBCCYCK', 'KBBBBBCCCCK', 'KBBBYYYCCCK', 'KBBBYYYCCCK', '.KBBBBCCCK.', '.KBBBBCCCK.', '..KBBBCCK..', '...KBBCK...', '....KBK....', '.....K.....'];
   SPR.CLOUD = ['....KKKK....', '..KKddddKK..', '.KddddddddK.', 'KddddddddddK', 'KDddddddddDK', '.KKKKKKKKKK.', '...B..B..B..', '..B..B..B...'];
   SPR.PLANET = ['....KKKK....', '..KKPPPPKK..', '.KPPMMPPPPK.', '.KPMMPPPPPKY', 'KPPPPPPPYYYK', 'KPPPYYYYYppK', 'KYYYYPPPPppK', 'Y.KPPPPPppK.', '.KPPPPPpppK.', '..KKppppKK..', '....KKKK....'];
@@ -3945,26 +3956,51 @@ function bombTime(done) {
   inp.forEach((e, i) => { e.addEventListener('change', () => put(i, e.value)); e.addEventListener('keydown', (k) => { k.stopPropagation(); if (k.key === 'Enter') { k.preventDefault(); put(i, e.value); } }); });
   draw();
 }
+/* 특별 문제: 맞히면 저절로 효과가 생겨요 (two: 모둠이 둘일 때도 나오는지) */
+const BOMB_SP = {
+  gold: { name: '황금', spr: 'STAR', tag: '황금 문제', say: '맞히면 바로 점수!', short: '맞힌 모둠이 바로 1점 (마지막 판은 2점)', two: true },
+  jump: { name: '점프', spr: 'FWD', tag: '점프 문제', say: '맞히면 다음 모둠을 건너뛰어요', short: '폭탄이 다음 모둠을 건너뛰어요' },
+  rev: { name: '거꾸로', spr: 'SWAP', tag: '거꾸로 문제', say: '맞히면 폭탄이 도는 방향이 바뀌어요', short: '폭탄이 도는 방향이 바뀌어요' },
+  shield: { name: '방패', spr: 'SHIELD', tag: '방패 문제', say: '맞히면 터져도 한 번 막는 방패!', short: '터져도 한 번 막아요 (그 판은 모두 점수 없음)', two: true },
+  aim: { name: '지목', spr: 'AIM', tag: '지목 문제', say: '맞히면 폭탄 받을 모둠을 골라요', short: '폭탄 받을 모둠을 골라요' },
+};
+const bombSpRule = (o) => { const c = o.cards.filter((k) => BOMB_SP[k]).map((k) => BOMB_SP[k].name), d = o.dbl === '2' ? '<b>마지막 판</b>은 점수 <b>2배</b>!' : ''; return c.length ? [`가끔 <b>특별 문제</b>(${c.join('·')})가 나와요. ${d}`] : d ? [d] : []; };
+const bombCardLabel = () => { const c = optVals.bomb.cards.filter((k) => BOMB_SP[k]); return c.length ? c.map((k) => BOMB_SP[k].name).join('·') : '없음'; };
+function bombCards(done) {
+  const v = optVals.bomb; let pick = v.cards.slice();
+  Pop.show({ icon: spr('STAR'), title: '특별 문제 카드', body: `<p class="bc-say">문제 5~6개 중 1개쯤 특별 문제가 나와요. 맞히면 효과가 저절로 생겨요.</p><div class="bc-list">${Object.entries(BOMB_SP).map(([k, s]) => `<button class="chip bc-row" data-card="${k}">${spr(s.spr)}<b>${s.name}</b><span>${s.short}${s.two ? '' : ' <small>(3모둠부터)</small>'}</span></button>`).join('')}</div><p class="bc-say"><small>모두 끄면 특별 문제가 나오지 않아요.</small></p>`,
+    buttons: [{ label: '정했어요', cls: 'solid', on: () => { v.cards = Object.keys(BOMB_SP).filter((k) => pick.includes(k)); if (done) done(); } }, { label: '그대로 두기' }] });
+  const card = $('#pop .pop-card'), draw = () => card.querySelectorAll('[data-card]').forEach((b) => b.setAttribute('aria-pressed', pick.includes(b.dataset.card)));
+  card.addEventListener('click', (e) => { const b = e.target.closest('[data-card]'); if (!b) return; const k = b.dataset.card; pick = pick.includes(k) ? pick.filter((x) => x !== k) : pick.concat(k); draw(); });
+  draw();
+}
 GAMES.push({
   id: 'bomb', icon: 'BOMB', title: '폭탄 돌리기', color: 'var(--no)',
   desc: '모둠끼리 폭탄을 넘기며 짧은 문제를 빠르게 풀어요. 터진 모둠만 빼고 모두 1점!', tags: ['모둠 대결', '빠른 단답형', '짧은 활동'],
-  rules: ['폭탄을 가진 모둠에게 <b>짧은 문제</b>가 나와요. 모둠에서 한 명씩 돌아가며 답을 말해요.', '맞히면 선생님이 <b>맞혔어요</b>를 눌러요. 폭탄이 <b>다음 모둠</b>으로 넘어가요.', '틀리면 폭탄을 넘길 수 없어요. 맞힐 때까지 빨리 다시 말해요!', '폭탄은 언제 터질지 몰라요. 터지면 그 모둠만 빼고 <b>나머지 모둠이 모두 1점</b>! 점수가 가장 높은 모둠이 이겨요.'],
+  rules: (o) => ['폭탄을 가진 모둠에게 <b>짧은 문제</b>가 나와요. 모둠에서 한 명씩 돌아가며 답을 말해요.', '맞히면 선생님이 <b>맞혔어요</b>를 눌러요. 폭탄이 <b>다음 모둠</b>으로 넘어가요. 틀리면 맞힐 때까지 다시!', '폭탄은 언제 터질지 몰라요. 터지면 그 모둠만 빼고 <b>나머지 모둠이 모두 1점</b>! 점수가 가장 높은 모둠이 이겨요.'].concat(bombSpRule(o)),
   dnote: ['9 + 4, 30분 단위 시계처럼 아주 쉬운 문제가 나와요', '35 + 4, 5분 단위 시계 같은 문제가 나와요', '받아올림·받아내림이나 □가 있는 문제도 나와요'],
   opts: [DIFF, { k: 'time', label: '터지는 시간', btn: () => `${bombLabel()} · 바꾸기`, on: bombTime }, { k: 'rounds', label: '몇 판', ch: [['3', '3판'], ['5', '5판'], ['8', '8판'], ['10', '10판']], def: '5' },
     { k: 'pen', label: '터진 친구 벌칙', ch: [['none', '없음'], ['mix', '섞어서'], ['sit', '앉기'], ['task', '외우기·세기']], def: 'mix' },
+    { k: 'cards', label: '특별 문제', btn: () => `${bombCardLabel()} · 바꾸기`, on: bombCards, def: ['gold', 'jump', 'rev', 'shield'] }, { k: 'dbl', label: '마지막 판', ch: [['2', '점수 2배'], ['1', '그대로']], def: '2' },
     { k: 'kinds', label: '나올 문제 (여러 개 고를 수 있어요)', multi: true, ch: Object.entries(Gen.QUICK), def: Object.keys(Gen.QUICK) },
     { k: 'dans', label: '곱셈구구 단', multi: true, ch: [2, 3, 4, 5, 6, 7, 8, 9].map((d) => [String(d), d + '단']), def: ['2', '3', '4', '5', '6', '7', '8', '9'] }],
   start(el, o, ctx) {
     const lv = dv(o), nT = T(), total = +o.rounds, dans = o.dans.map(Number), HUR = [[8000, 900], [3000, 450], [0, 200]];
-    let state = 'ready', round = 0, turn = 0, hit = null, boomT = null, tickT = null, endAt = 0, left = 0, q = null, shown = false, got = 0, prev = '', bag = [], recent = [], lastOk = 0;
-    el.innerHTML = `<div class="bomb-wrap"><div class="bomb-top"><span class="pill" id="b-rd"></span><div class="turn" id="b-turn"></div></div>
-      <div class="bomb-mid"><div class="bomb" id="b-bomb">${BOMB_SVG}</div><div class="bomb-q" id="b-q"></div><div class="mission" id="b-mis" hidden></div></div><div class="btnrow" id="b-btns"></div><div class="bomb-cnt" id="b-cnt"></div></div><div class="scores" id="b-sc"></div>`;
-    const bomb = $('#b-bomb', el), mis = $('#b-mis', el), qEl = $('#b-q', el), sb = Scoreboard($('#b-sc', el), true);
+    let state = 'ready', round = 0, turn = 0, hit = null, boomT = null, tickT = null, fxT = null, endAt = 0, left = 0, q = null, shown = false, got = 0, prev = '', bag = [], recent = [], lastOk = 0;
+    /* 특별 문제: sp 지금 문제의 카드, dir 도는 방향, shield 방패를 가진 모둠, gave 터졌을 때 준 점수(고치기용) */
+    const cards = o.cards.filter((k) => BOMB_SP[k] && (nT > 2 || BOMB_SP[k].two)), shield = Array(nT).fill(false);
+    let sp = null, dir = 1, since = 0, aiming = false, gave = null;
+    const mult = () => (o.dbl === '2' && total > 1 && round + 1 === total ? 2 : 1), step = (t, k = 1) => (((t + dir * k) % nT) + nT) % nT;
+    el.innerHTML = `<div class="bomb-wrap"><div class="bomb-top"><span class="pill" id="b-rd"></span><div class="turn" id="b-turn"></div><span class="pill b-dir" id="b-dir" hidden></span></div><div class="b-sh" id="b-sh" hidden></div>
+      <div class="bomb-mid"><div class="bomb" id="b-bomb">${BOMB_SVG}</div><div class="bomb-q" id="b-q"></div><div class="bomb-fx" id="b-fx" hidden></div><div class="mission" id="b-mis" hidden></div></div><div class="btnrow" id="b-btns"></div><div class="bomb-cnt" id="b-cnt"></div></div><div class="scores" id="b-sc"></div>`;
+    const bomb = $('#b-bomb', el), mis = $('#b-mis', el), qEl = $('#b-q', el), fxEl = $('#b-fx', el), sb = Scoreboard($('#b-sc', el), true);
     const stop = () => { clearTimeout(boomT); clearTimeout(tickT); boomT = tickT = null; };
+    const cut = () => { stop(); clearTimeout(fxT); };
     /* 고른 종류가 골고루 나오고, 앞에 나온 문제는 피해요 */
     function nextQ() {
       for (let i = 0; i < 30; i++) { if (!bag.length) bag = shuffle(o.kinds.slice()); q = Gen.quick(bag.pop(), lv, dans); if (!recent.includes(q.t)) break; }
       recent = recent.concat(q.t).slice(-12); shown = false;
+      sp = null; since++; if (cards.length && got > 0 && since >= 2 && Math.random() < (since >= 7 ? 0.5 : 0.2)) { const ok = cards.filter((k) => k !== 'shield' || (!shield[turn] && shield.filter(Boolean).length < Math.ceil(nT / 2))); if (ok.length) { sp = pick(ok); since = 0; } }
     }
     function penalty() {
       const sit = { t: '자리에 앉아요', s: '다음 판이 끝나면 다시 일어나요.' }, task = [], d = pick(dans);
@@ -3978,18 +4014,22 @@ GAMES.push({
     function draw() {
       const last = round + 1 >= total, live = state === 'live';
       sb.setTurn(state === 'boom' ? hit : turn);
-      $('#b-rd', el).textContent = `${round + 1}판 / ${total}판`;
-      $('#b-turn', el).innerHTML = state === 'boom' ? `${tIcon(hit)}<b style="color:${tColor(hit)}">${tName(hit)}</b> 펑!` : `${tIcon(turn)}<b style="color:${tColor(turn)}">${tName(turn)}</b> ${live ? '빨리빨리!' : state === 'pause' ? '잠깐 멈췄어요' : '먼저 시작해요'}`;
+      $('#b-rd', el).innerHTML = `${round + 1}판 / ${total}판${mult() > 1 ? ' <b class="b-x2">점수 2배!</b>' : ''}`;
+      $('#b-dir', el).innerHTML = cards.length && nT > 2 && state !== 'boom' ? (dir > 0 ? '↻ 순서대로' : '↺ 거꾸로') : ''; $('#b-dir', el).hidden = !$('#b-dir', el).innerHTML;
+      $('#b-sh', el).innerHTML = shield.some(Boolean) ? `${spr('SHIELD')} 방패: ${shield.map((s, i) => (s ? `<b style="color:${tColor(i)}">${tName(i)}</b>` : '')).filter(Boolean).join(', ')}` : ''; $('#b-sh', el).hidden = !shield.some(Boolean);
+      $('#b-turn', el).innerHTML = state === 'boom' ? `${tIcon(hit)}<b style="color:${tColor(hit)}">${tName(hit)}</b> 펑!` : `${tIcon(turn)}<b style="color:${tColor(turn)}">${tName(turn)}</b> ${live ? (aiming ? '누구에게 줄까?' : '빨리빨리!') : state === 'pause' ? '잠깐 멈췄어요' : '먼저 시작해요'}`;
       qEl.hidden = state === 'boom'; mis.hidden = state !== 'boom';
       const tx = live ? q.q.replace(/<span[^>]*>/g, '□').replace(/<br>/g, '\n').replace(/<[^>]+>/g, '') : '', len = tx.length;
       /* 가장 긴 줄의 길이(글자 크기의 몇 배): 화면 밖으로 나가지 않게 글자 크기를 정해요 */
       qEl.style.setProperty('--em', Math.max(1, ...tx.split('\n').map((l) => [...l].reduce((a, ch) => a + (ch === ' ' ? 0.3 : /[\d,?]/.test(ch) ? 0.62 : 0.97), 0))).toFixed(1));
-      qEl.innerHTML = live ? `${q.v ? `<div class="bv">${q.v}</div>` : ''}<div class="bq${q.v || len > 17 ? ' long' : len > 12 ? ' mid' : ''}">${q.q}</div><div class="ba"${shown ? '' : ' hidden'}>정답: ${q.a}</div>`
-        : `<div class="bomb-msg">${state === 'pause' ? '이어서 하면 새 문제가 나와요.<br>남은 시간은 그대로예요.' : '맞히면 폭탄이 다음 모둠으로 넘어가요.<br>터진 모둠만 빼고 모두 1점!'}</div>`;
+      const S1 = sp && BOMB_SP[sp]; qEl.dataset.sp = live && !aiming && sp ? sp : '';
+      qEl.innerHTML = live && aiming ? `<div class="b-aim"><div class="b-sptag">${spr('AIM')} 폭탄을 받을 모둠을 골라요!</div><div class="b-aimb">${sb.s.map((_, i) => (i === turn ? '' : `<button class="btn lg" data-aim="${i}" style="--t:${tColor(i)}">${tName(i)}</button>`)).join('')}</div></div>`
+        : live ? `${S1 && !shown ? `<div class="b-sptag">${spr(S1.spr)} ${S1.tag}<small>${sp === 'gold' ? `맞히면 바로 ${mult()}점!` : S1.say}</small></div>` : ''}${q.v ? `<div class="bv">${q.v}</div>` : ''}<div class="bq${q.v || len > 17 ? ' long' : len > 12 ? ' mid' : ''}">${q.q}</div><div class="ba"${shown ? '' : ' hidden'}>정답: ${q.a}</div>`
+        : `<div class="bomb-msg">${state === 'pause' ? '이어서 하면 새 문제가 나와요.<br>남은 시간은 그대로예요.' : mult() > 1 ? '마지막 판이에요!<br>터진 모둠만 빼고 모두 <b>2점</b>!' : '맞히면 폭탄이 다음 모둠으로 넘어가요.<br>터진 모둠만 빼고 모두 1점!'}</div>`;
       bomb.className = 'bomb' + (live ? ' live' : state === 'boom' ? ' boom' : '');
       $('#b-btns', el).innerHTML = state === 'ready' ? '<button class="btn solid lg" data-a="start">시작! ▶</button><button class="btn lg" data-a="time">터지는 시간 바꾸기</button>'
         : state === 'pause' ? '<button class="btn solid lg" data-a="go">이어서 하기 ▶</button>'
-        : live ? (shown ? '<button class="btn solid lg" data-a="again">같은 모둠 새 문제 ▶</button>' : `<button class="btn ok lg" data-a="ok">${O_MARK} 맞혔어요 ▶</button><button class="btn lg" data-a="ans">정답 보기</button>`) + '<button class="btn ghost lg" data-a="pause">멈추기 ■</button>'
+        : live && aiming ? '<button class="btn ghost lg" data-a="pause">멈추기 ■</button>' : live ? (shown ? '<button class="btn solid lg" data-a="again">같은 모둠 새 문제 ▶</button>' : `<button class="btn ok lg" data-a="ok">${O_MARK} 맞혔어요 ▶</button><button class="btn lg" data-a="ans">정답 보기</button>`) + '<button class="btn ghost lg" data-a="pause">멈추기 ■</button>'
         : `${o.pen === 'none' ? '' : '<button class="btn lg" data-a="pen">벌칙 다시 뽑기</button>'}<button class="btn solid lg" data-a="next">${last ? '결과 보기 ▶' : '다음 판 ▶'}</button>`;
       $('#b-cnt', el).innerHTML = state === 'ready' || state === 'boom' ? '' : `이번 판에 넘긴 폭탄 <b>${got}</b>번${prev ? ` <span class="bp">방금 문제: ${prev}</span>` : ''}`;
       refit();
@@ -4001,31 +4041,50 @@ GAMES.push({
       const i = HUR.findIndex((h) => r > h[0]); bomb.dataset.hurry = i; tickT = setTimeout(tick, HUR[Math.max(0, i)][1]); sfx.tick();
     }
     const share = (t, d) => { for (let i = 0; i < nT; i++) if (i !== t) sb.s[i] = Math.max(0, sb.s[i] + d); };
-    function boom() {
-      if (state !== 'live') return; stop(); state = 'boom'; hit = turn; share(hit, 1);
-      mis.innerHTML = `<div class="mh">${spr('STAR')} 나머지 모둠은 모두 1점!</div>${o.pen === 'none' ? '' : '<div class="mq"></div><div class="ms"></div>'}<div class="mlast">마지막 문제: ${q.t}</div>
-        <div class="mfix"><span>터진 모둠이 다르면 눌러요</span>${sb.s.map((_, i) => `<button class="btn sm" data-hit="${i}" style="--t:${tColor(i)}" aria-pressed="${i === hit}">${tName(i)}</button>`).join('')}</div>`;
-      if (o.pen !== 'none') showPen(); draw(); sfx.boom(); document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700);
+    function fx(icon, html) { fxEl.innerHTML = spr(icon) + '<span>' + html + '</span>'; fxEl.hidden = false; fxEl.classList.remove('in'); void fxEl.offsetWidth; fxEl.classList.add('in'); clearTimeout(fxT); fxT = setTimeout(() => { fxEl.hidden = true; }, 1600); }
+    const nm = (t) => `<b style="color:${tColor(t)}">${tName(t)}</b>`;
+    /* 맞혔어요: 특별 문제면 효과를 주고 폭탄을 넘겨요 */
+    function pass() {
+      const t = turn, k = sp; got++; prev = q.t;
+      if (k === 'gold') { sb.add(t, mult()); sfx.up(); fx('STAR', `${nm(t)} +${mult()}점!`); turn = step(t); }
+      else if (k === 'jump') { sfx.up(); fx('FWD', `${nm(step(t))}${TEAMS.jo(step(t), '을', '를').slice(tName(step(t)).length)} 건너뛰어요!`); turn = step(t, 2); }
+      else if (k === 'rev') { dir = -dir; sfx.up(); fx('SWAP', '방향이 바뀌었어요!'); turn = step(t); }
+      else if (k === 'shield') { shield[t] = true; sfx.up(); fx('SHIELD', `${nm(t)} 방패 얻기!`); turn = step(t); }
+      else if (k === 'aim') { sfx.ok(); aiming = true; sp = null; draw(); return; }
+      else { sfx.ok(); turn = step(t); }
+      nextQ(); draw();
     }
+    function boom() {
+      if (state !== 'live') return; stop(); state = 'boom'; aiming = false; hit = turn; hitAt(hit);
+      mis.innerHTML = `<div class="mh"></div>${o.pen === 'none' ? '' : '<div class="mq"></div><div class="ms"></div>'}<div class="mlast">마지막 문제: ${q.t}</div>
+        <div class="mfix"><span>터진 모둠이 다르면 눌러요</span>${sb.s.map((_, i) => `<button class="btn sm" data-hit="${i}" style="--t:${tColor(i)}" aria-pressed="${i === hit}">${tName(i)}</button>`).join('')}</div>`;
+      head(); if (o.pen !== 'none') showPen(); draw(); sfx.boom(); document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700);
+    }
+    /* gave: [터진 모둠, 방패를 썼는지, 준 점수] */
+    function hitAt(t) { if (shield[t]) { shield[t] = false; gave = [t, true, 0]; } else { const m = mult(); share(t, m); gave = [t, false, m]; } }
+    function unHit() { const [t, used, m] = gave; if (used) shield[t] = true; else share(t, -m); }
+    function head() { const [t, used, m] = gave, h = $('.mh', mis); h.innerHTML = used ? `${spr('SHIELD')} ${nm(t)} 방패가 막았어요! 이번 판은 점수가 없어요.` : `${spr('STAR')} 나머지 모둠은 모두 ${m}점!`; h.classList.toggle('used', used); }
     function finish() { sfx.win(); confetti(); const top = Math.max(...sb.s), win = sb.s.map((v, i) => (v === top ? tName(i) : '')).filter(Boolean);
       Pop.show({ icon: spr('TROPHY'), title: win.length === 1 ? `${win[0]} 우승!` : '폭탄 돌리기 결과', body: rankHTML(sb.s.map((v, i) => ({ team: i, score: v }))), buttons: [{ label: '새 게임', cls: 'solid', on: ctx.restart }, MAPB(), { label: '닫기' }] }); }
     mis.addEventListener('click', (e) => { const b = e.target.closest('[data-hit]'); if (!b || state !== 'boom') return; const t = +b.dataset.hit; if (t === hit) return;
-      share(hit, -1); share(t, 1); hit = t; mis.querySelectorAll('[data-hit]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.hit === t)); sfx.pop(); draw(); });
+      unHit(); hitAt(t); hit = t; head(); mis.querySelectorAll('[data-hit]').forEach((x) => x.setAttribute('aria-pressed', +x.dataset.hit === t)); sfx.pop(); draw(); });
     $('#b-btns', el).addEventListener('click', (e) => {
       const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;
-      if (k === 'start') { got = 0; prev = ''; nextQ(); run(R(S.bombT[0] * 10, S.bombT[1] * 10) * 100); }
+      if (k === 'start') { got = 0; prev = ''; since = 0; nextQ(); run(R(S.bombT[0] * 10, S.bombT[1] * 10) * 100); }
       else if (k === 'time') bombTime(draw);
-      else if (k === 'ok') { if (state !== 'live' || Date.now() - lastOk < 300) return; lastOk = Date.now(); got++; prev = q.t; turn = (turn + 1) % nT; sfx.ok(); nextQ(); draw(); }   /* 두 번 눌려도 한 모둠만 넘어가요 */
+      else if (k === 'ok') { if (state !== 'live' || aiming || Date.now() - lastOk < 300) return; lastOk = Date.now(); pass(); }   /* 두 번 눌려도 한 모둠만 넘어가요 */
       else if (k === 'ans') { if (state !== 'live') return; shown = true; sfx.pop(); draw(); }
       else if (k === 'again') { if (state !== 'live') return; prev = q.t; sfx.pop(); nextQ(); draw(); }
       else if (k === 'pause') { left = Math.max(1000, endAt - Date.now()); stop(); state = 'pause'; draw(); }
-      else if (k === 'go') { nextQ(); run(left); }
+      else if (k === 'go') { if (!aiming) nextQ(); run(left); }
       else if (k === 'pen') { showPen(); sfx.pop(); refit(); }
       else if (round + 1 >= total) finish();
-      else { round++; turn = round % nT; state = 'ready'; draw(); }
+      else { round++; turn = round % nT; dir = 1; state = 'ready'; draw(); }
     });
+    /* 지목: 고른 모둠으로 폭탄이 가요 (그동안에도 폭탄은 째깍째깍) */
+    qEl.addEventListener('click', (e) => { const b = e.target.closest('[data-aim]'); if (!b || state !== 'live' || !aiming) return; const t = +b.dataset.aim; aiming = false; sfx.up(); fx('AIM', `${nm(t)}에게 폭탄을!`); turn = t; nextQ(); draw(); });
     draw();
-    return { dispose: stop };
+    return { peek: () => ({ state, round, turn, dir, sp, aiming, shield: shield.slice(), cards, s: sb.s.slice(), mult: mult() }), dispose: cut };
   },
 });
 
@@ -4164,7 +4223,7 @@ function intro(g) {
     ${g.note ? `<div class="note">${spr('STAR')}<span>${g.note}</span></div>` : ''}<div class="opts">${optHTML}<div class="dnote"><span id="in-dn">${dnoteOf(g, vals)}</span><span class="dsep">${T()}모둠 · 단원 ${units().length}개 · 문제 형태 ${S.forms.length}개${S.fun.filter((f) => hasFun(g.id, f)).map((f, i) => (i ? ', ' : ' · ') + FUN[f]).join('')} <small>(처음 화면에서 바꿔요)</small></span></div></div>
     <button class="btn solid lg go">게임 시작 ▶</button></div>`;
   body.querySelector('.opts').addEventListener('click', (e) => {
-    const w = e.target.closest('[data-optb]'); if (w) { const op = g.opts.find((x) => x.k === w.dataset.optb); op.on(() => { w.innerHTML = op.btn(); }); return; }
+    const w = e.target.closest('[data-optb]'); if (w) { const op = g.opts.find((x) => x.k === w.dataset.optb); op.on(() => { w.innerHTML = op.btn(); $('#in-rules').innerHTML = rulesOf(g, vals).map((r) => `<li>${r}</li>`).join(''); }); return; }
     const b = e.target.closest('.chip'); if (!b) return; const k = b.parentElement.dataset.k, op = g.opts.find((x) => x.k === k), v = b.dataset.v;
     if (op.multi) { const arr = vals[k], i = arr.indexOf(v); if (i >= 0) { if (arr.length === 1) return; arr.splice(i, 1); } else arr.push(v); b.setAttribute('aria-pressed', i < 0); }
     else { vals[k] = v; b.parentElement.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); }
